@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: Autonomous MEP AI Takeoff & Copilot Studio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#F3F0E8",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#2B2924",
+          "#4A4740",
+          "#6D695F",
+          "#928D81",
+          "#B7B1A3",
+          "#DCD6C8",
+          "#E9E5DA",
+          "#F3F0E8"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#E9E5DA",
+        "cssVar": "--paper-2",
+        "tonalRamp": [
+          "#2B2924",
+          "#4A4740",
+          "#6D695F",
+          "#928D81",
+          "#B7B1A3",
+          "#DCD6C8",
+          "#E9E5DA",
+          "#F3F0E8"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "#DCD6C8",
+        "cssVar": "--paper-3",
+        "tonalRamp": [
+          "#2B2924",
+          "#4A4740",
+          "#6D695F",
+          "#928D81",
+          "#B7B1A3",
+          "#DCD6C8",
+          "#E9E5DA",
+          "#F3F0E8"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#FBFAF6",
+        "tonalRamp": [
+          "#2C2B28",
+          "#4C4B46",
+          "#706E68",
+          "#96948D",
+          "#BDBBB4",
+          "#E1DFD8",
+          "#F1EFE9",
+          "#FBFAF6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15181D",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#0B0D10",
+          "#15181D",
+          "#2A2E35",
+          "#464B53",
+          "#5C6068",
+          "#8A8E95",
+          "#BCBFC4",
+          "#E6E7E9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#464B53",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#0B0D10",
+          "#15181D",
+          "#2A2E35",
+          "#464B53",
+          "#5C6068",
+          "#8A8E95",
+          "#BCBFC4",
+          "#E6E7E9"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#5C6068",
+        "cssVar": "--ink-3",
+        "tonalRamp": [
+          "#0B0D10",
+          "#15181D",
+          "#2A2E35",
+          "#464B53",
+          "#5C6068",
+          "#8A8E95",
+          "#BCBFC4",
+          "#E6E7E9"
+        ]
+      },
+      "steel-rim": {
+        "role": "neutral",
+        "displayName": "Steel Rim",
+        "canonical": "#4B5158",
+        "cssVar": "--steel-rim",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-spec": {
+        "role": "neutral",
+        "displayName": "Steel Specular",
+        "canonical": "#EEF0F1",
+        "cssVar": "--steel-spec",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-lit": {
+        "role": "neutral",
+        "displayName": "Steel Lit",
+        "canonical": "#C4C9CD",
+        "cssVar": "--steel-lit",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-mid": {
+        "role": "neutral",
+        "displayName": "Steel Mid",
+        "canonical": "#969CA2",
+        "cssVar": "--steel-mid",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-body": {
+        "role": "neutral",
+        "displayName": "Steel Body",
+        "canonical": "#767C83",
+        "cssVar": "--steel-body",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-core": {
+        "role": "neutral",
+        "displayName": "Steel Core",
+        "canonical": "#5A6067",
+        "cssVar": "--steel-core",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "steel-bounce": {
+        "role": "neutral",
+        "displayName": "Steel Bounce",
+        "canonical": "#6E747B",
+        "cssVar": "--steel-bounce",
+        "tonalRamp": [
+          "#3E434A",
+          "#4B5158",
+          "#5A6067",
+          "#767C83",
+          "#969CA2",
+          "#C4C9CD",
+          "#D4D8DB",
+          "#EEF0F1"
+        ]
+      },
+      "pipe-blue": {
+        "role": "primary",
+        "displayName": "Marker Blue",
+        "canonical": "#1D5FD6",
+        "cssVar": "--blue",
+        "tonalRamp": [
+          "#0A1F4A",
+          "#123F95",
+          "#1D5FD6",
+          "#2C6BE0",
+          "#5B8DEB",
+          "#8FB2F1",
+          "#C3D5F7",
+          "#E8EFFC"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Band Shadow",
+        "canonical": "#123F95",
+        "cssVar": "--blue-deep",
+        "tonalRamp": [
+          "#0A1F4A",
+          "#123F95",
+          "#1D5FD6",
+          "#2C6BE0",
+          "#5B8DEB",
+          "#8FB2F1",
+          "#C3D5F7",
+          "#E8EFFC"
+        ]
+      },
+      "blue-edge": {
+        "role": "primary",
+        "displayName": "Band Edge",
+        "canonical": "#0F3478",
+        "cssVar": "--blue-edge",
+        "tonalRamp": [
+          "#0A1F4A",
+          "#123F95",
+          "#1D5FD6",
+          "#2C6BE0",
+          "#5B8DEB",
+          "#8FB2F1",
+          "#C3D5F7",
+          "#E8EFFC"
+        ]
+      },
+      "flow-dash": {
+        "role": "primary",
+        "displayName": "Flow Dash",
+        "canonical": "#CFE0FF",
+        "tonalRamp": [
+          "#0A1F4A",
+          "#123F95",
+          "#1D5FD6",
+          "#2C6BE0",
+          "#5B8DEB",
+          "#8FB2F1",
+          "#C3D5F7",
+          "#E8EFFC"
+        ]
+      },
+      "valve-yellow": {
+        "role": "secondary",
+        "displayName": "Valve Yellow",
+        "canonical": "#F2C230",
+        "cssVar": "--tag",
+        "tonalRamp": [
+          "#3D2E05",
+          "#6B520C",
+          "#9C7812",
+          "#CFA11B",
+          "#F2C230",
+          "#F7D25A",
+          "#FBE49C",
+          "#FDF4D8"
+        ]
+      },
+      "valve-yellow-hover": {
+        "role": "secondary",
+        "displayName": "Valve Yellow Lit",
+        "canonical": "#F7D25A",
+        "tonalRamp": [
+          "#3D2E05",
+          "#6B520C",
+          "#9C7812",
+          "#CFA11B",
+          "#F2C230",
+          "#F7D25A",
+          "#FBE49C",
+          "#FDF4D8"
+        ],
+        "cssVar": "--tag-hi"
+      },
+      "register-cell": {
+        "role": "neutral",
+        "displayName": "Register Cell",
+        "canonical": "#0B0D10",
+        "tonalRamp": [
+          "#0B0D10",
+          "#15181D",
+          "#2A2E35",
+          "#3A3E45",
+          "#5C6068",
+          "#8A8E95",
+          "#BCBFC4",
+          "#E6E7E9"
+        ]
+      },
+      "register-unlit": {
+        "role": "neutral",
+        "displayName": "Unlit Digit",
+        "canonical": "#6A6F77",
+        "tonalRamp": [
+          "#0B0D10",
+          "#15181D",
+          "#2A2E35",
+          "#464B53",
+          "#6A6F77",
+          "#8A8E95",
+          "#BCBFC4",
+          "#E6E7E9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single h1. 44px at phone width.",
+        "fontStretch": "72%"
+      },
+      "legend": {
+        "displayName": "Legend",
+        "purpose": "Section plates hung under branches; major sections clamp(22px, 2.2vw, 32px). 18px (19px major) under 600px.",
+        "fontStretch": "66%",
+        "textTransform": "uppercase"
+      },
+      "legend-hero": {
+        "displayName": "Legend Hero",
+        "purpose": "The marker band wrapped on the hero main. 13px at phone width.",
+        "fontStretch": "66%",
+        "textTransform": "uppercase"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Step titles, contact name, cheque caption.",
+        "fontStretch": "72%"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Station titles along the flow branch; inventor names.",
+        "fontStretch": "72%"
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "One plain-language claim per section, in ink, max 40ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory prose in ink-2, max 62ch; 16px under 900px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table heads, form labels, definition terms, sheet IDs, register captions, nav bands, flow toggle. Uppercase.",
+        "fontStretch": "75%",
+        "textTransform": "uppercase"
+      },
+      "measure": {
+        "displayName": "Measure",
+        "purpose": "Copilot answer figures, ledger results (30px), register digits."
+      },
+      "measure-sm": {
+        "displayName": "Measure Small",
+        "purpose": "Leader pins, tool-call chips, valve ID tags."
+      }
+    },
+    "materials": [
+      {
+        "name": "steel-h",
+        "cssVar": "--steel-h",
+        "value": "linear-gradient(180deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%)",
+        "purpose": "Galvanized shading across horizontal runs: hero main, branches, manifold, outlet run, end caps."
+      },
+      {
+        "name": "steel-v",
+        "cssVar": "--steel-v",
+        "value": "linear-gradient(90deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%)",
+        "purpose": "The same ramp across vertical runs: riser, hero drop, reducing cones, phone stations line."
+      },
+      {
+        "name": "steel-h-dark",
+        "cssVar": "--steel-h-dark",
+        "value": "linear-gradient(180deg,#3E434A 0,#80868C 6%,#B5BABE 16%,#C9CDD0 21%,#A6ABB0 30%,#7E848A 50%,#62686F 74%,#4B5158 90%,#5A6067 96%,#3E434A 100%)",
+        "purpose": "Fittings on horizontal runs: hubs, end caps, flanges."
+      },
+      {
+        "name": "steel-v-dark",
+        "cssVar": "--steel-v-dark",
+        "value": "linear-gradient(90deg,#3E434A 0,#80868C 6%,#B5BABE 16%,#C9CDD0 21%,#A6ABB0 30%,#7E848A 50%,#62686F 74%,#4B5158 90%,#5A6067 96%,#3E434A 100%)",
+        "purpose": "Fittings on vertical runs: tees, couplings, reducing-tee collar, outlet flange."
+      },
+      {
+        "name": "band-h",
+        "cssVar": "--band-h",
+        "value": "linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%)",
+        "purpose": "Marker band, section plates, nav bands, leader pins and the brand swatch. Identification only; never a pipe."
+      },
+      {
+        "name": "header-glass",
+        "value": "background: rgba(243,240,232,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #DCD6C8",
+        "purpose": "Sticky header only."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "contact-h",
+        "value": "0 calc(var(--od)*.35) calc(var(--od)*.45) rgba(21,24,29,.16)",
+        "purpose": "The one contact shadow under horizontal steel; .18 with inset 0 0 0 1px rgba(75,81,88,.55) on fittings; .18 at .4/.5 OD under the hero marker band."
+      },
+      {
+        "name": "contact-v",
+        "value": "calc(var(--od)*.3) calc(var(--od)*.15) calc(var(--od)*.45) rgba(21,24,29,.14)",
+        "purpose": "The same contact shadow beside vertical steel; .18 on fittings."
+      },
+      {
+        "name": "contact-svg",
+        "value": "feDropShadow dx=0.8 dy=2.2 stdDeviation=1.6 flood #15181D @ .2 (filter #f-contact)",
+        "purpose": "Contact shadow for SVG fittings: gate valve, elbow."
+      },
+      {
+        "name": "plate",
+        "value": "0 8px 12px -6px rgba(21,24,29,.28)",
+        "purpose": "Under a hung section plate."
+      },
+      {
+        "name": "focus-halo",
+        "value": "outline: 3px solid #15181D; outline-offset: 3px; box-shadow: 0 0 0 6px #F2C230",
+        "purpose": "Global :focus-visible treatment."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 4px #F2C230",
+        "purpose": "Form field focus ring (replaces outline)."
+      },
+      {
+        "name": "eyelet",
+        "value": "inset 0 0 0 2px #15181D",
+        "purpose": "Ink ring around the valve-tag eyelet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "State responses: press, pin fade, input focus."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(.77,0,.175,1)",
+        "purpose": "Story beats: the notes sheet dropping into the set-aside tray (1s)."
+      },
+      {
+        "name": "flow",
+        "value": "stroke #CFE0FF 2.4px, dasharray 10 34, dashoffset 0 to -44 over 1.8s linear infinite; runs > 9 ft only",
+        "purpose": "Dashes travel along traced runs inside the drawings. Paused by the Pause/Play flow control (html.still); paused at start under reduced motion. No arrows travel the pipes."
+      },
+      {
+        "name": "fill",
+        "value": "per-run stroke-dashoffset 1→0, 0.55s power1.inOut, stagger spread over 2.6s",
+        "purpose": "Traced runs draw in on the hero sheet, in step with the register roll."
+      },
+      {
+        "name": "register-roll",
+        "value": "3s power2.out",
+        "purpose": "Meter register digits turn from zero to the measured total."
+      },
+      {
+        "name": "compare-sweep",
+        "value": "1.5s cubic in-out, handle 100% → 38%",
+        "purpose": "One-time reveal of traced runs on the drawn-vs-traced viewer when it enters view."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(.97); 160ms ease-out",
+        "purpose": "Active state on valve tags."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "narrow-desktop",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Valve Tag (primary action)",
+      "kind": "button",
+      "refersTo": "valve-tag",
+      "description": "The call-to-action: a yellow tag with an arrow point and paper eyelet. Watch the demo, Write the email, and the award tag hung above the hero main.",
+      "html": "<a class=\"ds-tag\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 1.5v13L14 8z\" fill=\"currentColor\"/></svg>Watch the demo</a>",
+      "css": ".ds-tag{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 54px 0 24px;background:var(--tag,#F2C230);color:var(--ink,#15181D);font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:72%;font-size:20px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink,#15181D);cursor:pointer;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);transition:transform .16s cubic-bezier(.23,1,.32,1),background .2s ease}.ds-tag::after{content:\"\";position:absolute;right:30px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper,#F3F0E8);box-shadow:inset 0 0 0 2px var(--ink,#15181D)}.ds-tag svg{width:16px;height:16px}.ds-tag:hover{background:#F7D25A}.ds-tag:active{transform:scale(.97)}.ds-tag:focus-visible{outline:3px solid var(--ink,#15181D);outline-offset:3px;box-shadow:0 0 0 6px var(--tag,#F2C230)}"
+    },
+    {
+      "name": "Text Link (secondary action)",
+      "kind": "button",
+      "refersTo": "link",
+      "description": "Secondary action beside a valve tag: condensed bold underlined text.",
+      "html": "<a class=\"ds-link\" href=\"#\">Contact the inventors</a>",
+      "css": ".ds-link{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-stretch:80%;font-size:17px;color:var(--ink,#15181D);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px;text-decoration-color:currentColor}.ds-link:hover{text-decoration-thickness:3px}.ds-link:focus-visible{outline:3px solid var(--ink,#15181D);outline-offset:3px;box-shadow:0 0 0 6px var(--tag,#F2C230)}"
+    },
+    {
+      "name": "Hero Main with Marker Band",
+      "kind": "custom",
+      "refersTo": "marker-band",
+      "description": "Full-bleed galvanized main at od-main wearing the blue marker band, which wraps the pipe and ends in an arrow tab pointing downstream.",
+      "html": "<div class=\"ds-main\"><span class=\"ds-main-pipe\"></span><div class=\"ds-marker\">Domestic cold water <svg viewBox=\"0 0 40 20\" aria-hidden=\"true\"><path d=\"M0 7h28V0l12 10-12 10v-7H0z\" fill=\"currentColor\"/></svg> 1/8&quot; = 1'-0&quot;<span class=\"ds-tab\"></span></div></div>",
+      "css": ".ds-main{--od:36px;position:relative;height:var(--od);margin:12px 0}.ds-main-pipe{position:absolute;inset:0;background:linear-gradient(180deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%);box-shadow:0 calc(var(--od)*.35) calc(var(--od)*.45) rgba(21,24,29,.16)}.ds-marker{position:absolute;left:40px;top:-3px;bottom:-3px;display:flex;align-items:center;gap:.5em;padding:0 .8em;background:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);color:var(--paper,#F3F0E8);border-left:1px solid #0F3478;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:66%;font-size:18px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;box-shadow:0 calc(var(--od)*.4) calc(var(--od)*.5) rgba(21,24,29,.18)}.ds-marker svg{height:.75em;width:auto}.ds-tab{position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:calc(var(--od)*.75 + 6px);background:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%)}"
+    },
+    {
+      "name": "Section Head and Plate",
+      "kind": "custom",
+      "refersTo": "section-plate",
+      "description": "Thin steel branch at od-branch with a dark hub and end cap; the h2 is a blue plate hung beneath it on two hooks.",
+      "html": "<div class=\"ds-head\"><span class=\"ds-br\"></span><span class=\"ds-cap\"></span><div class=\"ds-plate\"><span class=\"ds-hooks\"></span><h2 class=\"ds-band\">Level 1 <svg viewBox=\"0 0 40 20\" aria-hidden=\"true\"><path d=\"M0 7h28V0l12 10-12 10v-7H0z\" fill=\"currentColor\"/></svg> every symbol counted</h2></div></div>",
+      "css": ".ds-head{--od:9px;position:relative;padding-top:52px}.ds-br{position:absolute;left:0;right:24px;top:30px;height:var(--od);background:linear-gradient(180deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%);box-shadow:0 calc(var(--od)*.35) calc(var(--od)*.45) rgba(21,24,29,.16)}.ds-cap{position:absolute;right:19px;top:29px;width:6px;height:11px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#3E434A 0,#80868C 6%,#B5BABE 16%,#C9CDD0 21%,#A6ABB0 30%,#7E848A 50%,#62686F 74%,#4B5158 90%,#5A6067 96%,#3E434A 100%);box-shadow:inset 0 0 0 1px rgba(75,81,88,.55)}.ds-plate{position:relative;display:inline-flex;margin-left:40px}.ds-hooks{position:absolute;left:0;right:0;top:-12px;height:12px}.ds-hooks::before,.ds-hooks::after{content:\"\";position:absolute;top:0;width:7px;height:13px;border:1.5px solid #464B53;border-top:0;border-radius:0 0 4px 4px}.ds-hooks::before{left:14px}.ds-hooks::after{right:14px}.ds-band{display:inline-flex;align-items:center;gap:.55em;margin:0;background:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);color:var(--paper,#F3F0E8);padding:.42em .8em;border:1px solid #0F3478;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:.05em;font-size:26px;line-height:1.05;box-shadow:0 8px 12px -6px rgba(21,24,29,.28)}.ds-band svg{flex:none;height:.78em;width:auto}"
+    },
+    {
+      "name": "Nav Bands",
+      "kind": "nav",
+      "refersTo": "nav-band",
+      "description": "Header navigation as small blue marker bands; hover darkens the band.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><a href=\"#\">How it works</a><a href=\"#\">Evidence</a><a href=\"#\">Award</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:6px}.ds-nav a{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);color:var(--paper,#F3F0E8);border:1px solid #0F3478;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:66%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:filter .18s ease}.ds-nav a:hover{filter:brightness(.82)}.ds-nav a:focus-visible{outline:3px solid var(--ink,#15181D);outline-offset:3px;box-shadow:0 0 0 6px var(--tag,#F2C230)}"
+    },
+    {
+      "name": "Flow Toggle",
+      "kind": "button",
+      "refersTo": "flow-toggle",
+      "description": "Header control that pauses and plays the flow dashes on traced runs (aria-pressed).",
+      "html": "<button class=\"ds-flowbtn\" type=\"button\" aria-pressed=\"false\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z\" fill=\"currentColor\"/></svg>Pause flow</button>",
+      "css": ".ds-flowbtn{height:30px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:12px;font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;background:none;border:1.5px solid var(--ink-3,#5C6068);padding:0 10px;cursor:pointer;color:var(--ink-2,#464B53);display:inline-flex;align-items:center;gap:7px}.ds-flowbtn svg{width:10px;height:10px}.ds-flowbtn:hover{border-color:var(--ink,#15181D);color:var(--ink,#15181D)}.ds-flowbtn:focus-visible{outline:3px solid var(--ink,#15181D);outline-offset:3px;box-shadow:0 0 0 6px var(--tag,#F2C230)}"
+    },
+    {
+      "name": "Meter Register",
+      "kind": "custom",
+      "refersTo": "meter-register",
+      "description": "Fixed-slot numeric readout with unlit leading zeros and a paper final cell; digits roll to value.",
+      "html": "<div class=\"ds-reg-wrap\"><div class=\"ds-reg\" role=\"img\" aria-label=\"18,209 feet\"><span>1</span><span>8</span><span>2</span><span>0</span><span>9</span></div><p class=\"ds-reg-l\"><b>ft traced · plumbing.pdf</b>16,871 runs on 6 plan sheets</p></div>",
+      "css": ".ds-reg-wrap{display:flex;align-items:flex-end;gap:16px}.ds-reg{display:flex;gap:4px;padding:6px;background:var(--ink,#15181D);border-radius:4px}.ds-reg span{width:44px;height:64px;background:#0B0D10;color:var(--paper,#F3F0E8);border-radius:2px;font:500 46px/64px 'JetBrains Mono',ui-monospace,monospace;text-align:center;font-variant-numeric:tabular-nums}.ds-reg span.ds-ghost{color:#6A6F77}.ds-reg span:last-child{background:var(--paper,#F3F0E8);color:var(--ink,#15181D)}.ds-reg-l{margin:0;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-stretch:75%;font-size:14px;line-height:1.45;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#464B53)}.ds-reg-l b{display:block;color:var(--ink,#15181D)}"
+    },
+    {
+      "name": "Leader Pin",
+      "kind": "custom",
+      "refersTo": "leader-pin",
+      "description": "Measurement tag pinned to geometry by an 18px ink leader; blue band for runs, yellow with ink edge for counted symbols.",
+      "html": "<div style=\"position:relative;height:70px\"><div class=\"ds-pin\" style=\"left:110px;top:60px\">DCW · 2&quot; · 412.6 FT</div><div class=\"ds-pin ds-pin-y\" style=\"left:330px;top:60px\">Duplex receptacle · 1 of 48</div></div>",
+      "css": ".ds-pin{position:absolute;display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);color:var(--paper,#F3F0E8);padding:0 10px;height:30px;border:1px solid #0F3478;font:700 13px 'JetBrains Mono',ui-monospace,monospace;white-space:nowrap;transform:translate(-50%,calc(-100% - 18px))}.ds-pin::after{content:\"\";position:absolute;left:50%;top:100%;width:1.5px;height:18px;background:var(--ink,#15181D)}.ds-pin-y{background:var(--tag,#F2C230);color:var(--ink,#15181D);border-color:var(--ink,#15181D)}"
+    },
+    {
+      "name": "Sheet Frame",
+      "kind": "card",
+      "refersTo": "sheet-frame",
+      "description": "The container for any drawing: sheet-white face, 2px ink frame, square corners, ink sheet-ID tab; traced runs in blue with flow dashes travelling along them.",
+      "html": "<div class=\"ds-sheet\"><svg viewBox=\"0 0 320 180\" aria-hidden=\"true\"><path d=\"M30 140H140V50H290\" fill=\"none\" stroke=\"#1D5FD6\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"ds-flow\" d=\"M30 140H140V50H290\" fill=\"none\"/><rect x=\"200\" y=\"95\" width=\"26\" height=\"26\" fill=\"rgba(242,194,48,.3)\" stroke=\"#15181D\" stroke-width=\"2.2\"/></svg><span class=\"ds-sheet-id\">P-3 · 944 runs · 2,051 ft</span></div>",
+      "css": ".ds-sheet{position:relative;width:100%;max-width:420px;aspect-ratio:16/9;background:#FBFAF6;border:2px solid var(--ink,#15181D);overflow:hidden}.ds-sheet svg{position:absolute;inset:0;width:100%;height:100%}.ds-sheet-id{position:absolute;right:0;bottom:0;background:var(--ink,#15181D);color:var(--paper,#F3F0E8);font-family:Archivo,system-ui,sans-serif;font-weight:700;font-stretch:75%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px}.ds-flow{stroke:#CFE0FF;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 34;animation:ds-flowdash 1.8s linear infinite}@keyframes ds-flowdash{to{stroke-dashoffset:-44}}@media (prefers-reduced-motion:reduce){.ds-flow{animation:none}}"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square sheet-white field with a 2px ink border, label above, yellow focus ring.",
+      "html": "<label class=\"ds-label\">Your name<input class=\"ds-input\" autocomplete=\"name\"></label>",
+      "css": ".ds-label{display:grid;gap:6px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-stretch:75%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#464B53)}.ds-input{font:400 17px Archivo,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink,#15181D);background:#FBFAF6;border:2px solid var(--ink,#15181D);padding:12px 14px;border-radius:0;transition:box-shadow .16s cubic-bezier(.23,1,.32,1)}.ds-input:focus{outline:none;box-shadow:0 0 0 4px var(--tag,#F2C230)}"
+    },
+    {
+      "name": "Tool-call Chip",
+      "kind": "chip",
+      "refersTo": "tool-call-chip",
+      "description": "Names the tool a Copilot answer came from, with its latency.",
+      "html": "<span class=\"ds-tool\"><i></i>get_level2_runs · 4.7 s</span>",
+      "css": ".ds-tool{display:inline-flex;align-items:center;gap:10px;font:600 13px 'JetBrains Mono',ui-monospace,monospace;border:1.5px solid var(--blue,#1D5FD6);color:var(--blue,#1D5FD6);padding:8px 12px}.ds-tool i{width:8px;height:8px;border-radius:50%;background:var(--blue,#1D5FD6)}"
+    },
+    {
+      "name": "Evidence Ledger",
+      "kind": "custom",
+      "refersTo": "ledger",
+      "description": "Ruled evidence table: measure, blue mono result, scope with history line.",
+      "html": "<table class=\"ds-ledger\"><thead><tr><th>Measure</th><th>Result</th><th>Measured on</th></tr></thead><tbody><tr><td>Symbol takeoff accuracy</td><td>84.11 %</td><td>6 frozen held-out sheets; 95 % CI 73.3–92.9<span class=\"ds-hist\">20 Aug 44.18 % → 2 Oct 84.11 %</span></td></tr></tbody></table>",
+      "css": ".ds-ledger{width:100%;border-collapse:collapse;font-family:Archivo,system-ui,sans-serif;color:var(--ink,#15181D)}.ds-ledger th{text-align:left;font-weight:700;font-stretch:75%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#464B53);border-bottom:2px solid var(--ink,#15181D);padding:0 16px 10px 0}.ds-ledger td{padding:18px 16px 18px 0;border-bottom:1px solid var(--paper-3,#DCD6C8);vertical-align:baseline}.ds-ledger td:nth-child(1){font-weight:700;font-stretch:85%;font-size:18px}.ds-ledger td:nth-child(2){font:500 30px 'JetBrains Mono',ui-monospace,monospace;color:var(--blue,#1D5FD6);white-space:nowrap}.ds-ledger td:nth-child(3){color:var(--ink-2,#464B53);font-size:15px}.ds-hist{display:block;margin-top:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--ink-3,#5C6068)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pipe Marker Run",
+    "overview": "The page is one installed plumbing line in galvanized steel. A full-bleed main crosses the hero wearing a blue marker band; a reducing tee drops a thinner riser down the left of the whole document, held by couplings and wall straps; every section tees off that riser as a thin branch carried on a clevis hanger and closed with an end cap; and the line leaves through a long-radius elbow into a flanged \"BOQ out\" outlet above the footer. The pipe is the product's data path (PDF, triage, symbols, pipes, Copilot, BOQ), but the pipe itself is plain steel: identification lives on the blue marker band and the blue plates hung beneath each branch, the way a real installation is labelled. The world's vocabulary comes from pipe identification marking and the estimator's drawing table: paper ground, ink linework, condensed uppercase legends, yellow valve tags, meter registers with unlit zeros, and leader-line pins attached to measured geometry.\n\nDensity is that of a working drawing sheet: real plumbing plans with their traced runs, a symbol sheet with every detection boxed, ruled ledgers instead of stat tiles. Nothing is ornament for its own sake; every fitting (reducing tee, socket tee and hub, coupling, wall strap, clevis hanger, end cap, elbow, flange, gate valve) is drawn as real geometry in the right place on the line, and every number sits in a register, a ledger cell or a pin. Motion has one grammar: flow (dashes travel along traced runs inside the drawings, pausable), fill (runs draw in) and register roll (digits turn to the measured total).\n\nThis file is the source for the Vite + React build in `site/src`. Tokens map to custom properties on `:root` in `styles/tokens.css` (`--paper`, `--ink`, `--steel-*`, `--blue`, `--blue-deep`, `--blue-edge`, `--tag`, `--od-main`, `--od-riser`, `--od-branch`, `--rail`, `--gut`, `--content`); pipe rules live in `styles/pipes.css`; the fittings are React components in `components/Pipes.tsx` (`Head`, `GateValve`, `Hanger`, `Elbow`, `Legend`, `PipeDefs`), the register in `components/Register.tsx`, and the drawings with traced runs, flow dashes and pins in `components/Sheets.tsx`. Change the system here first, then in those files.",
+    "keyCharacteristics": [
+      "One continuous galvanized line owns the page; sections hang off the riser as branches.",
+      "The pipe is steel; blue is identification (bands and plates) and measurement (traced runs, figures); yellow is a valve or a count.",
+      "Diameter schedule: main thicker than riser, riser thicker than branch.",
+      "Condensed uppercase legends on bands, plates and labels; sentence-case prose; mono only for measurements.",
+      "Flat paper, square corners, 2px ink frames; volume only on pipe, fittings and hung plates."
+    ],
+    "rules": [
+      {
+        "name": "The Galvanized Rule",
+        "body": "Every pipe and fitting is steel shaded with the one ramp (`--steel-h` across horizontal runs, `--steel-v` across vertical ones; the darker `--steel-h-dark` / `--steel-v-dark` for fittings: tees, hubs, couplings, caps, flanges). No pipe is ever blue, and no second shading ramp is introduced.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Plate Rule",
+        "body": "Blue appears only on marker bands and plates, traced runs and measured figures. If an element is neither identifying a line nor carrying a measurement, it is not blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Valve Rule",
+        "body": "Yellow is either an action (a valve tag you pull, a valve on a section that has an action) or a count mark. If it is neither, it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legend Rule",
+        "body": "Uppercase condensed type belongs to bands, plates, tags and labels, things that would be stencilled or printed on a fitting. Headlines inside sections and all prose stay sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is a Meter Rule",
+        "body": "JetBrains Mono appears only where a quantity or identifier is read: feet, counts, percentages, timings, tool names, valve IDs. Never for decoration or code-flavoured texture.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rail Rule",
+        "body": "Every section tees off the riser and starts at the content inset. Nothing floats free of the line.",
+        "section": "layout"
+      },
+      {
+        "name": "The Schedule Rule",
+        "body": "Main is thicker than riser, riser thicker than branch (`--od-main` > `--od-riser` > `--od-branch`). Never draw a pipe at an unscheduled diameter.",
+        "section": "layout"
+      },
+      {
+        "name": "The Installed Things Rule",
+        "body": "Depth belongs to what is installed on the wall (pipes, fittings, bands, plates) and is always the one steel ramp plus the one contact shadow. Panels, frames, tags and cards stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw every pipe and fitting in galvanized steel with the one shading ramp (`--steel-h` / `--steel-v`, `--steel-*-dark` for fittings) and the one soft contact shadow scaled to its OD.",
+      "Do keep the diameter schedule: `--od-main` > `--od-riser` > `--od-branch`, with a reducing fitting wherever the size changes.",
+      "Do open every section with `Head`: socket tee and hub on the riser, a branch on a clevis hanger closed by an end cap, and a blue plate hung on two hooks at the content inset.",
+      "Do put a gate valve with its yellow ID tag only on a section that holds an action (Demo, Contact).",
+      "Do put every number in a meter register, a ledger row or a leader pin attached to the geometry it measures, set in JetBrains Mono with tabular figures.",
+      "Do show flow as dashes travelling along traced runs inside the drawings, always with the Pause/Play control, and show final states under reduced motion."
+    ],
+    "donts": [
+      "Don't make a pipe blue, add a second steel ramp, or tint steel with a new hue; the greys come from the ink family.",
+      "Don't use blue for anything that is not a marker band or plate, a traced run or a measured figure.",
+      "Don't print arrows or chevrons along pipes; direction is shown by the marker band's arrow tab and by flow dashes on the traced runs.",
+      "Don't add paper gaps to bands, plates or pins; that treatment is retired.",
+      "Don't put drop shadows, rounded corners or panel fills on cards, frames or tags; depth belongs only to installed things.",
+      "Don't make an action blue or a band yellow: actions are yellow valve tags, legends are blue bands.",
+      "Don't build feature-card grids or stat-tile rows; repeating content is ruled columns hung off a pipe.",
+      "Don't use uppercase condensed type for prose or for in-section headings; it is reserved for bands, plates, tags and labels.",
+      "Don't use mono type for anything that is not a measurement, an identifier or a tool name.",
+      "Don't draw icons as font glyphs; fittings and icons are SVG geometry."
+    ]
+  }
+}

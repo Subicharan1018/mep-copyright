@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------------
+   Pipe system: galvanized steel, one shading ramp, one contact shadow.
+   Diameter schedule: --od-main > --od-riser > --od-branch.
+   Blue appears only on marker bands / plates, never on the pipe.
+------------------------------------------------------------------- */
+.page{position:relative}
+.steel-h{background:var(--steel-h);box-shadow:0 calc(var(--od)*.35) calc(var(--od)*.45) rgba(21,24,29,.16)}
+.steel-v{background:var(--steel-v);box-shadow:calc(var(--od)*.3) calc(var(--od)*.15) calc(var(--od)*.45) rgba(21,24,29,.14)}
+.fit-h{background:var(--steel-h-dark);box-shadow:inset 0 0 0 1px rgba(75,81,88,.55),0 calc(var(--od)*.35) calc(var(--od)*.45) rgba(21,24,29,.18)}
+.fit-v{background:var(--steel-v-dark);box-shadow:inset 0 0 0 1px rgba(75,81,88,.55),calc(var(--od)*.3) calc(var(--od)*.15) calc(var(--od)*.45) rgba(21,24,29,.18)}
+
+/* riser: the vertical main down the left of the page */
+.riser{--od:var(--od-riser);position:absolute;left:var(--rail);width:var(--od);top:var(--riser-top,0);height:var(--riser-h,0);z-index:1}
+.coupling{--od:var(--od-riser);position:absolute;left:50%;width:calc(var(--od)*1.3);height:calc(var(--od)*.85);transform:translateX(-50%);border-radius:1px}
+.coupling::before,.coupling::after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(62,67,74,.7)}
+.coupling::before{top:28%}.coupling::after{bottom:28%}
+.strap{position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--od-riser)*1.5 + 26px);height:calc(var(--od-riser)*.9);pointer-events:none}
+.strap i{position:absolute;left:13px;right:13px;top:0;bottom:0;border:2.5px solid var(--steel-rim);border-left-width:0;border-right-width:0;background:transparent}
+.strap b{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.strap b::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:1px;background:var(--ink-2);transform:rotate(-35deg)}
+.strap b:first-of-type{left:0}.strap b:last-of-type{right:0}
+.strap::before,.strap::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--steel-rim)}
+.strap::before{left:9px}.strap::after{right:9px}
+
+/* hero main + wrapped marker band */
+.main{--od:var(--od-main);position:relative;height:var(--od);z-index:3}
+.main-pipe{position:absolute;inset:0}
+.marker{position:absolute;top:-3px;bottom:-3px;display:flex;align-items:center;gap:.5em;padding:0 .8em;background:var(--band-h);color:var(--paper);
+  border-left:1px solid var(--blue-edge);border-right:0;font-weight:800;font-stretch:66%;font-size:clamp(15px,1.4vw,21px);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 calc(var(--od)*.4) calc(var(--od)*.5) rgba(21,24,29,.18)}
+.marker .tab{position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:calc(var(--od) * .75 + 6px);background:var(--band-h);clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%)}
+.marker svg{height:.75em;width:auto;flex:none}
+/* reducing tee where the riser leaves the main */
+.rtee{position:absolute;top:50%;left:calc(var(--rail) + var(--od-riser)/2);transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.rtee .collar{--od:var(--od-main);width:calc(var(--od-main)*1.05);height:calc(var(--od-main)*1.24);margin-top:calc(var(--od-main)*-.62)}
+.rtee .cone{width:calc(var(--od-main)*.78);height:calc(var(--od-main)*.95);background:var(--steel-v);clip-path:polygon(0 0,100% 0,calc(50% + var(--od-riser)/2) 100%,calc(50% - var(--od-riser)/2) 100%)}
+/* flanged drop from the main into the drawing */
+.drop{position:absolute;left:22%;top:calc(var(--od-main)*-.5);height:calc(var(--drop-gap) + var(--od-main)*.5);display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);z-index:2;pointer-events:none}
+.drop .cone{width:calc(var(--od-main)*.7);height:calc(var(--od-main)*.6);background:var(--steel-v);clip-path:polygon(0 0,100% 0,calc(50% + var(--od-riser)/2) 100%,calc(50% - var(--od-riser)/2) 100%)}
+.drop .stem{--od:var(--od-riser);flex:1;width:var(--od)}
+.drop .flange{--od:var(--od-riser);position:relative;width:calc(var(--od)*2.6);height:calc(var(--od)*.55 + 2px)}
+.drop .flange i{position:absolute;top:-3px;width:5px;height:4px;background:var(--steel-rim);border-radius:1px 1px 0 0}
+.drop .flange i:nth-child(1){left:12%}.drop .flange i:nth-child(2){left:calc(50% - 2.5px)}.drop .flange i:nth-child(3){right:12%}
+
+/* section head: tee off the riser, thin branch, hung marker plate */
+.head{--od:var(--od-branch);position:relative;margin:0 0 clamp(30px,3.6vw,48px) calc(-1 * (var(--od-riser)/2 + var(--gut)));padding-top:calc(var(--pipe-y) + var(--od)/2 + 12px);--pipe-y:30px;z-index:2}
+.head .br{position:absolute;left:0;right:calc(var(--gut) * -.5);top:var(--pipe-y);height:var(--od)}
+.head .cap{position:absolute;right:calc(var(--gut) * -.5 - var(--od)*.55);top:calc(var(--pipe-y) - var(--od)*.12);width:calc(var(--od)*.7);height:calc(var(--od)*1.24);border-radius:0 calc(var(--od)*.62) calc(var(--od)*.62) 0}
+.head .tee{position:absolute;left:0;top:calc(var(--pipe-y) - var(--od)*.9);transform:translateX(-50%);width:calc(var(--od-riser)*1.35);height:calc(var(--od)*2.8);border-radius:1px}
+.head .hub{position:absolute;left:calc(var(--od-riser)*.62);top:calc(var(--pipe-y) - var(--od)*.16);width:calc(var(--od)*1.1);height:calc(var(--od)*1.32);border-radius:1px}
+.hanger{position:absolute;top:0;width:calc(var(--od-branch)*2 + 8px);height:calc(var(--pipe-y) + var(--od-branch) + 4px);transform:translateX(-50%);pointer-events:none}
+.hanger svg{display:block;width:100%;height:100%;overflow:visible}
+.plate{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;margin-left:calc(var(--od-riser)/2 + var(--gut))}
+.plate .hooks{position:absolute;left:0;right:0;top:-12px;height:12px}
+.plate .hooks::before,.plate .hooks::after{content:"";position:absolute;top:0;width:7px;height:13px;border:1.5px solid var(--ink-2);border-radius:0 0 4px 4px;border-top:0}
+.plate .hooks::before{left:14px}.plate .hooks::after{right:14px}
+.band{position:relative;display:inline-flex;align-items:center;gap:.55em;background:var(--band-h);color:var(--paper);padding:.42em .8em;
+  font-weight:800;font-stretch:66%;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(20px,1.9vw,28px);line-height:1.05;
+  border:1px solid var(--blue-edge);box-shadow:0 8px 12px -6px rgba(21,24,29,.28)}
+.band svg{flex:none;height:.78em;width:auto}
+.head.major{margin-top:clamp(12px,2vw,28px)}
+.head.major .band{font-size:clamp(22px,2.2vw,32px)}
+.valve{position:absolute;top:calc(var(--pipe-y) + var(--od-branch)/2);width:calc(var(--od-branch)*6.4);transform:translate(-50%,-48.3%);pointer-events:none;overflow:visible}
+
+/* the line ends: long-radius elbow, run-out, flange, BOQ plate */
+.outlet{position:relative;z-index:2;height:150px;margin-top:8px}
+.outlet .elbow{position:absolute;left:var(--rail);top:0;width:calc(var(--od-riser)*2);height:calc(var(--od-riser)*2);overflow:visible}
+.outlet .run{--od:var(--od-riser);position:absolute;left:calc(var(--rail) + var(--od-riser)*2 - 1px);right:calc(var(--gut) + 10px);top:var(--od-riser);height:var(--od)}
+.outlet .flange{--od:var(--od-riser);position:absolute;right:var(--gut);top:calc(var(--od-riser)*.2);width:calc(var(--od)*.55 + 3px);height:calc(var(--od)*2.6)}
+.outlet .plate{position:absolute;left:0;top:calc(var(--od-riser)*2 + 12px);margin-left:var(--content)}
+
+@media (max-width:600px){
+  .head{--pipe-y:22px}
+  .band{font-size:18px;flex-wrap:wrap;gap:.2em .45em;padding:.5em .7em}
+  .head.major .band{font-size:19px}
+  .marker{font-size:13px;letter-spacing:.04em;padding:0 .6em}
+  .strap{display:none}
+}
+
+/* ---------- pipe style variants (comparison) : html[data-pipes] ---------- */
+/* drafted: pipes drawn like the plans, double ink lines, no shading */
+[data-pipes=drafted] .steel-h,[data-pipes=drafted] .fit-h{background:var(--paper);box-shadow:none;border-top:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3)}
+[data-pipes=drafted] .steel-v,[data-pipes=drafted] .fit-v{background:var(--paper);box-shadow:none;border-left:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3)}
+[data-pipes=drafted] .fit-h,[data-pipes=drafted] .fit-v{border:1.5px solid var(--ink-3)}
+[data-pipes=drafted] .rtee .cone,[data-pipes=drafted] .drop .cone{background:var(--ink-3)}
+[data-pipes=drafted] .main-pipe{border-width:2px}
+[data-pipes=drafted] .coupling::before,[data-pipes=drafted] .coupling::after{display:none}
+[data-pipes=drafted] .valve g,[data-pipes=drafted] .elbow{filter:none}
+[data-pipes=drafted] .valve [fill^="url"]{fill:var(--paper)}
+[data-pipes=drafted] .elbow path{stroke:var(--paper)}
+[data-pipes=drafted] .elbow path:first-child,[data-pipes=drafted] .elbow path:last-child{stroke:var(--ink-3)}
+/* hero only: one steel main, the rest of the page has plates only */
+[data-pipes=hero] .riser,[data-pipes=hero] .head .br,[data-pipes=hero] .head .cap,[data-pipes=hero] .head .tee,[data-pipes=hero] .head .hub,[data-pipes=hero] .hanger,[data-pipes=hero] .valve,[data-pipes=hero] .plate .hooks,
+[data-pipes=hero] .rtee,[data-pipes=hero] .outlet .elbow,[data-pipes=hero] .outlet .run,[data-pipes=hero] .outlet .flange,[data-pipes=hero] .stations .line,[data-pipes=hero] .manifold .bar{display:none}
+/* none: no pipes at all, plates and the marker stay */
+[data-pipes=none] .riser,[data-pipes=none] .head .br,[data-pipes=none] .head .cap,[data-pipes=none] .head .tee,[data-pipes=none] .head .hub,[data-pipes=none] .hanger,[data-pipes=none] .valve,[data-pipes=none] .plate .hooks,
+[data-pipes=none] .rtee,[data-pipes=none] .drop,[data-pipes=none] .plan .notch,[data-pipes=none] .main-pipe,[data-pipes=none] .marker .tab,[data-pipes=none] .outlet .elbow,[data-pipes=none] .outlet .run,[data-pipes=none] .outlet .flange,[data-pipes=none] .stations .line,[data-pipes=none] .manifold .bar,[data-pipes=none] .hanger-tag::after{display:none}
+[data-pipes=none] .hero .main{height:auto}
+[data-pipes=none] .marker{position:relative;display:inline-flex;height:44px;margin-left:var(--content)}

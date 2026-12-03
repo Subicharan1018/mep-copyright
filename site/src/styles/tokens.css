@@ -1,0 +1,30 @@
+@font-face{font-family:"Archivo";src:url("../fonts/archivo-var-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:100 800;font-display:swap}
+
+:root{
+  /* paper and ink */
+  --paper:#F3F0E8; --paper-2:#E9E5DA; --paper-3:#DCD6C8; --sheet:#FBFAF6;
+  --ink:#15181D; --ink-2:#464B53; --ink-3:#5C6068;
+  /* signal colours: blue = what is labelled / measured, yellow = action or count */
+  --blue:#1D5FD6; --blue-deep:#123F95; --blue-edge:#0F3478; --tag:#F2C230; --tag-hi:#F7D25A;
+  /* galvanized steel, mixed from the ink family (no new hue) */
+  --steel-rim:#4B5158; --steel-spec:#EEF0F1; --steel-lit:#C4C9CD; --steel-mid:#969CA2;
+  --steel-body:#767C83; --steel-core:#5A6067; --steel-bounce:#6E747B;
+  --steel-h:linear-gradient(180deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%);
+  --steel-v:linear-gradient(90deg,#4B5158 0,#9AA0A6 5%,#D4D8DB 13%,#EEF0F1 18%,#C4C9CD 25%,#969CA2 46%,#767C83 70%,#5A6067 87%,#6E747B 95%,#4B5158 100%);
+  --steel-h-dark:linear-gradient(180deg,#3E434A 0,#80868C 6%,#B5BABE 16%,#C9CDD0 21%,#A6ABB0 30%,#7E848A 50%,#62686F 74%,#4B5158 90%,#5A6067 96%,#3E434A 100%);
+  --steel-v-dark:linear-gradient(90deg,#3E434A 0,#80868C 6%,#B5BABE 16%,#C9CDD0 21%,#A6ABB0 30%,#7E848A 50%,#62686F 74%,#4B5158 90%,#5A6067 96%,#3E434A 100%);
+  --band-h:linear-gradient(180deg,#0F3478 0,#1A4DA8 6%,#2563D6 15%,#2A66D8 20%,#2461D6 28%,#1D5FD6 50%,#184FB4 74%,#123F95 90%,#1A4DA8 96%,#0F3478 100%);
+
+  /* pipe schedule: main > riser > branch */
+  --od-main:clamp(30px,2.8vw,42px);
+  --od-riser:clamp(10px,.85vw,14px);
+  --od-branch:clamp(8px,.65vw,10px);
+
+  --rail:clamp(18px,3.4vw,56px);
+  --gut:clamp(20px,5vw,96px);
+  --content:calc(var(--rail) + var(--od-riser) + var(--gut));
+
+  --sans:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+}
