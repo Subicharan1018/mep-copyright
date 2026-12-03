@@ -38,7 +38,7 @@ function Runs({ d, hit, flow, lineRef, onHit }: { d: Sheet; hit?: boolean; flow?
     <>
       <g ref={lineRef}>{d.runs.map((r, i) => <polyline key={i} className="run" points={pts(r)} pathLength={1} />)}</g>
       {flow && <g className="flow">{d.runs.map((r, i) => r.f > 9 ? <polyline key={i} points={pts(r)} /> : null)}</g>}
-      {hit && <g onPointerMove={(e) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }}>
+      {hit && <g onPointerMove={(e) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }} onPointerDown={(e) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }}>
         {d.runs.map((r, i) => <polyline key={i} className="hit" data-i={i} points={pts(r)} />)}
       </g>}
     </>
@@ -87,13 +87,13 @@ export function SymbolSheet({ d, active }: { d: SymSheet; active: string | null 
   )
 }
 
-export function Tally({ d, setActive }: { d: SymSheet; setActive: (c: string | null) => void }) {
+export function Tally({ d, active, setActive }: { d: SymSheet; active: string | null; setActive: (c: string | null) => void }) {
   return (
     <table className="tally" aria-label="Symbols found on sheet 27">
       <thead><tr><th scope="col">Found on this sheet</th><th scope="col">Count</th></tr></thead>
       <tbody>
         {d.counts.map(([c, n]) => (
-          <tr key={c} data-c tabIndex={0} onPointerEnter={() => setActive(c)} onPointerLeave={() => setActive(null)} onFocus={() => setActive(c)} onBlur={() => setActive(null)}>
+          <tr key={c} data-c tabIndex={0} aria-pressed={active === c} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(c) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setActive(null) }} onClick={() => setActive(active === c ? null : c)} onFocus={() => setActive(c)} onBlur={() => setActive(null)}>
             <td>{nice(c)}</td><td className="num">{n}</td>
           </tr>
         ))}
@@ -153,7 +153,7 @@ export function Compare({ d }: { d: Sheet }) {
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
         </b></div>
       </div>
-      <p className="readout">{read ? <>Measured: <b>{read}</b></> : 'Drag across the sheet. Point at a traced run to read its size and length.'}</p>
+      <p className="readout">{read ? <>Measured: <b>{read}</b></> : 'Drag the handle across the sheet. Point at or tap a traced run to read its size and length.'}</p>
     </>
   )
 }

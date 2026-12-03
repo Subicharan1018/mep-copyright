@@ -41,23 +41,53 @@ function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefO
   return geo
 }
 
-function Header({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => void }) {
+const menuLinks: [string, string][] = [['#demo', 'The demo'], ['#flow', 'How it works'], ['#triage', 'Triage'], ['#symbols', 'Level 1 · symbols'], ['#pipes', 'Level 2 · pipes'], ['#copilot', 'Level 3 · copilot'], ['#evidence', 'Evidence'], ['#award', 'Award'], ['#use', 'How to use it'], ['#inventors', 'Team'], ['#contact', 'Contact']]
+
+function FlowButton({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => void }) {
   return (
+    <button className="flowbtn" type="button" aria-pressed={!flow} onClick={() => setFlow(!flow)}>
+      {flow
+        ? <><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z" fill="currentColor" /></svg>Pause flow</>
+        : <><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg>Play flow</>}
+    </button>
+  )
+}
+
+function Header({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => void }) {
+  const [open, setOpen] = useState(false)
+  const first = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    if (!open) return
+    document.documentElement.classList.add('menu-open')
+    first.current?.focus()
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', esc)
+    return () => { document.documentElement.classList.remove('menu-open'); window.removeEventListener('keydown', esc) }
+  }, [open])
+  return (
+    <>
     <header className="top">
       <a className="mark" href="#top" aria-label="Autonomous MEP AI Takeoff, top of page"><i aria-hidden="true" /><b>MEP AI Takeoff</b></a>
-      <nav aria-label="Sections">
+      <nav aria-label="Sections" className="wide-nav">
         <a href="#flow">How it works</a>
         <a href="#evidence">Evidence</a>
         <a href="#award">Award</a>
-        <a href="#inventors">Inventors</a>
-        <a className="keep" href="#contact">Contact</a>
-        <button className="flowbtn" type="button" aria-pressed={!flow} onClick={() => setFlow(!flow)}>
-          {flow
-            ? <><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z" fill="currentColor" /></svg><span className="wide-only">Pause flow</span><span className="narrow-only">Pause</span></>
-            : <><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor" /></svg><span className="wide-only">Play flow</span><span className="narrow-only">Play</span></>}
-        </button>
+        <a href="#inventors">Team</a>
+        <a href="#contact">Contact</a>
+        <FlowButton flow={flow} setFlow={setFlow} />
       </nav>
+      <button className="menubtn" type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 18 14" aria-hidden="true">{open ? <path d="M3 1l12 12M15 1L3 13" stroke="currentColor" strokeWidth="2.2" /> : <path d="M0 2h18M0 7h18M0 12h18" stroke="currentColor" strokeWidth="2.2" />}</svg>
+        {open ? 'Close' : 'Menu'}
+      </button>
     </header>
+      <div id="site-menu" className={'menu' + (open ? ' open' : '')} hidden={!open}>
+        <nav aria-label="All sections">
+          {menuLinks.map(([href, label], i) => <a key={href} ref={i === 0 ? first : undefined} href={href} onClick={(e) => { e.preventDefault(); setOpen(false); history.replaceState(null, '', href); requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView())) }}>{label}</a>)}
+        </nav>
+        <FlowButton flow={flow} setFlow={setFlow} />
+      </div>
+    </>
   )
 }
 
@@ -275,8 +305,8 @@ export default function App() {
             <div className="l1">
               <div>
                 <p className="prose">Sheets are cut into overlapping tiles and run through a YOLO detector trained on 22 MEP symbol classes. A density-aware fusion merges duplicates across tiles without merging two receptacles that sit side by side on a wall.</p>
-                <Tally d={SY} setActive={setActive} />
-                <p className="prose" style={{ marginTop: 18, fontSize: 15 }}>Point at a row to light that symbol on the sheet.</p>
+                <Tally d={SY} active={active} setActive={setActive} />
+                <p className="prose" style={{ marginTop: 18, fontSize: 15 }}>Point at or tap a row to light that symbol on the sheet.</p>
               </div>
               <SymbolSheet d={SY} active={active} />
             </div>
