@@ -5,12 +5,18 @@
 export const site = {
   /** Put the demo file in public/video/ and set e.g. 'video/demo.mp4'. */
   demoVideo: '' as string,
+  /** YouTube video id of the demo (from https://youtu.be/<id>). Used when demoVideo is empty. */
+  demoYouTube: '9kvhylV-u98' as string,
   demoPoster: 'img/sym27.jpg',
   /** Exactly as printed on the copyright certificate, e.g. 'L-140582/2024'. */
   registration: '' as string,
   year: 2026,
-  /** As on the certificate: name, designation, department. */
-  inventors: [] as { name: string; role: string; dept: string }[],
+  /** Team members, with photos in public/img/team/. Add role/dept exactly as on the certificate when available. */
+  inventors: [
+    { name: 'Sanjay C', photo: 'img/team/sanjay-c.jpg', role: '', dept: '' },
+    { name: 'Subicharan Ravishankar', photo: 'img/team/subicharan-ravishankar.jpg', role: '', dept: '' },
+    { name: 'Vijayakanth V', photo: 'img/team/vijayakanth-v.jpg', role: '', dept: '' },
+  ] as { name: string; photo?: string; role: string; dept: string }[],
   contact: {
     name: 'Dr. G. S. Rampradheep',
     role: 'Associate Professor, Civil Engineering',

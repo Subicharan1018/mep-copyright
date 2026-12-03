@@ -164,6 +164,25 @@ function Triage() {
   )
 }
 
+/** Demo player: a click-to-load YouTube embed (nothing loads from YouTube until play), or a local file. */
+function Demo() {
+  const [play, setPlay] = useState(false)
+  const id = site.demoYouTube
+  if (site.demoVideo) return <figure className="video"><video controls preload="metadata" poster={site.demoPoster} src={site.demoVideo}>Your browser cannot play this video.</video></figure>
+  if (!id) return <figure className="video"><img src={site.demoPoster} alt="A sheet from the electrical demo set, the kind of drawing the walkthrough processes" /><span className="slot">Demo video · file pending</span></figure>
+  return (
+    <figure className="video">
+      {play
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`} title="MEP AI Takeoff demo walkthrough" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        : <button type="button" className="yt" onClick={() => setPlay(true)} aria-label="Play the demo video">
+            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" />
+            <svg className="play" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#F2C230" stroke="#15181D" strokeWidth="3" /><path d="M39 30v36l29-18z" fill="#15181D" /></svg>
+            <span className="slot">Play the demo · YouTube</span>
+          </button>}
+    </figure>
+  )
+}
+
 function Contact() {
   const [sent, setSent] = useState(false)
   const c = site.contact
@@ -205,7 +224,7 @@ export default function App() {
   // the page is built after load, so honour a #section link once it exists
   useEffect(() => { const id = decodeURIComponent(location.hash.slice(1)); if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()) }, [])
   useEffect(() => { const v = new URLSearchParams(location.search).get('pipes'); if (v) document.documentElement.dataset.pipes = v }, [])
-  const hasVideo = !!site.demoVideo
+  const hasVideo = !!site.demoVideo || !!site.demoYouTube
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -230,11 +249,7 @@ export default function App() {
           <section className="run-sec" id="demo" aria-labelledby="h-demo">
             <Head id="h-demo" name="The demo" detail={hasVideo ? 'one set, end to end' : 'video file pending'} valve="V-1" />
             <div className="demo">
-              <figure className="video">
-                {hasVideo
-                  ? <video controls preload="metadata" poster={site.demoPoster} src={site.demoVideo}>Your browser cannot play this video.</video>
-                  : <><img src={site.demoPoster} alt="A sheet from the electrical demo set, the kind of drawing the walkthrough processes" /><span className="slot">Demo video · file pending</span></>}
-              </figure>
+              <Demo />
               <div>
                 <p className="say">Upload, triage, count, trace, ask, export: a real MEP drawing set run through the studio.</p>
                 <p className="prose" style={{ marginTop: 14 }}>The notes pages leave the line, symbols are boxed and counted, cold-water runs are traced from the PDF vectors, the Copilot is asked for footage and cost, and the bill of quantities goes out to Excel.</p>
@@ -345,7 +360,12 @@ export default function App() {
           <section className="run-sec" id="inventors" aria-labelledby="h-inv">
             <Head id="h-inv" name="Inventors" detail="team winter wolfs" />
             {site.inventors.length > 0
-              ? <div className="crew">{site.inventors.map((p) => <div key={p.name}><b>{p.name}</b><span>{p.role} · {p.dept}<br />Kongu Engineering College</span></div>)}</div>
+              ? <ul className="crew">{site.inventors.map((p) => (
+                  <li key={p.name}>
+                    {p.photo && <figure><img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" /></figure>}
+                    <b>{p.name}</b>
+                    <span>{[p.role, p.dept].filter(Boolean).join(' · ') || 'Team Winter Wolfs'}<br />Kongu Engineering College</span>
+                  </li>))}</ul>
               : <div className="slot-frame"><span className="sheet-id">Pending · certificate list</span><p className="slotnote">The inventors' names, designations and departments will be listed here exactly as they appear on the copyright certificate.</p></div>}
           </section>
 
