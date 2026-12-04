@@ -32,14 +32,16 @@ function Pin({ fit, at, box, text, yellow }: { fit: Fit | null; at: [number, num
   return <div ref={ref} className={'pin' + (yellow ? ' y' : '')} style={{ left: pos?.x ?? -999, top: pos?.y ?? 0, ['--lx' as string]: (pos?.lx ?? 0) + 'px' }}>{text}</div>
 }
 
-/** Traced runs as polylines; optional hit targets and a flow layer (dashes travelling along longer runs). */
-function Runs({ d, hit, flow, lineRef, onHit }: { d: Sheet; hit?: boolean; flow?: boolean; lineRef?: RefObject<SVGGElement | null>; onHit?: (i: number, e: React.PointerEvent) => void }) {
+/** Traced runs: drawn lines, an optional flow layer, and hit targets on runs long enough to tap. */
+function Runs({ d, hit, flow, lineRef, onHit, minHit = 0, single = false }: { d: Sheet; hit?: boolean; flow?: boolean; lineRef?: RefObject<SVGGElement | null>; onHit?: (i: number, e: React.PointerEvent) => void; minHit?: number; single?: boolean }) {
+  const path = useMemo(() => single ? d.runs.map((r) => 'M' + r.p.map((q) => q.join(' ')).join('L')).join('') : '', [d, single])
+  const pick = (e: React.PointerEvent) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }
   return (
     <>
-      <g ref={lineRef}>{d.runs.map((r, i) => <polyline key={i} className="run" points={pts(r)} pathLength={1} />)}</g>
+      <g ref={lineRef}>{single ? <path className="run" d={path} /> : d.runs.map((r, i) => <polyline key={i} className="run" points={pts(r)} pathLength={1} />)}</g>
       {flow && <g className="flow">{d.runs.map((r, i) => r.f > 9 ? <polyline key={i} points={pts(r)} /> : null)}</g>}
-      {hit && <g onPointerMove={(e) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }} onPointerDown={(e) => { const t = e.target as SVGElement; if (t.dataset.i) onHit?.(Number(t.dataset.i), e) }}>
-        {d.runs.map((r, i) => <polyline key={i} className="hit" data-i={i} points={pts(r)} />)}
+      {hit && <g onPointerMove={pick} onPointerDown={pick}>
+        {d.runs.map((r, i) => r.f >= minHit ? <polyline key={i} className="hit" data-i={i} points={pts(r)} /> : null)}
       </g>}
     </>
   )
@@ -53,15 +55,15 @@ export function HeroPlan({ d, lineRef }: { d: Sheet; lineRef: RefObject<SVGGElem
   return (
     <div className="plan" ref={box} onPointerLeave={() => setTip(null)}>
       <i className="notch" aria-hidden="true" />
-      <SheetImg src="img/sheet3.jpg" w={d.w} fit={fit} alt="Plumbing plan P-3, first floor area B2, with its traced cold-water runs drawn over it" />
+      <SheetImg src="img/sheet3.jpg" w={d.w} fit={fit} alt="Plumbing plan P-3, first floor area B2, with the pipe runs the software traced drawn over it in blue" />
       {fit && <svg viewBox={fit.v.join(' ')} aria-hidden="true">
         <Runs d={d} hit flow lineRef={lineRef} onHit={(i, e) => {
           const b = box.current!.getBoundingClientRect(), r = d.runs[i]
-          setTip({ x: e.clientX - b.left, y: e.clientY - b.top, t: `DCW · ${r.s || 'size n/a'} · ${r.f.toFixed(1)} FT` })
+          setTip({ x: e.clientX - b.left, y: e.clientY - b.top, t: `Pipe run · ${r.f.toFixed(1)} ft` })
         }} />
       </svg>}
       <div className={'pin hover' + (tip ? ' on' : '')} style={{ left: tip?.x ?? 0, top: tip?.y ?? 0 }}>{tip?.t}</div>
-      <span className="sheet-id">P-3 · 944 runs · 2,051 ft</span>
+      <span className="sheet-id">Plumbing plan P-3 · traced in blue</span>
     </div>
   )
 }
@@ -103,9 +105,9 @@ export function Tally({ d, active, setActive }: { d: SymSheet; active: string | 
   )
 }
 
-export function Compare({ d }: { d: Sheet }) {
+export function Compare({ d, img, label, view }: { d: Sheet; img: string; label: string; view?: Box }) {
   const box = useRef<HTMLDivElement>(null)
-  const vb = useMemo(() => bbox(d.runs.flatMap((r) => r.p), 40), [d])
+  const vb = useMemo(() => view ?? bbox(d.runs.flatMap((r) => r.p), 40), [d, view])
   const fit = useFit(box, vb)
   const [x, setX] = useState(100)
   const [read, setRead] = useState<string | null>(null)
@@ -139,21 +141,21 @@ export function Compare({ d }: { d: Sheet }) {
         onPointerMove={(e) => { if (drag.current) setX(pct(e)) }}
         onPointerUp={() => { drag.current = false }}
         onKeyDown={(e) => { if (e.key === 'ArrowLeft') { setX((v) => Math.max(0, v - 5)); e.preventDefault() } if (e.key === 'ArrowRight') { setX((v) => Math.min(100, v + 5)); e.preventDefault() } }}>
-        <div className="layer raw"><SheetImg src="img/sheet6.jpg" w={d.w} fit={fit} alt="Plumbing sheet P-6 as drawn" /></div>
+        <div className="layer raw"><SheetImg src={img} w={d.w} fit={fit} alt={`${label} as drawn`} /></div>
         <div className="layer traced">
-          <SheetImg src="img/sheet6.jpg" w={d.w} fit={fit} alt="" />
+          <SheetImg src={img} w={d.w} fit={fit} alt="" />
           {fit && <svg viewBox={fit.v.join(' ')} aria-hidden="true">
-            <Runs d={d} hit flow onHit={(i) => { const r = d.runs[i]; setRead(`Run ${String(i + 1).padStart(4, '0')} · ${r.s || 'size n/a'} · ${r.f.toFixed(1)} ft · ${r.p.length} vertices`) }} />
+            <Runs d={d} hit single minHit={4} onHit={(i) => { const r = d.runs[i]; setRead(`one pipe run, ${r.f.toFixed(1)} ft long`) }} />
           </svg>}
         </div>
-        <Pin fit={fit} at={at} box={box} text={`DCW · ${L.s} · ${L.f.toFixed(1)} FT`} />
+        <Pin fit={fit} at={at} box={box} text={`Longest run · ${L.f.toFixed(1)} ft`} />
         <div className="handle"><b>
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
           Drawn · traced
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>
         </b></div>
       </div>
-      <p className="readout">{read ? <>Measured: <b>{read}</b></> : 'Drag the handle across the sheet. Point at or tap a traced run to read its size and length.'}</p>
+      <p className="readout">{read ? <>Measured: <b>{read}</b></> : 'Drag the handle to compare the drawing with what the software traced. Tap a blue line to read its length.'}</p>
     </>
   )
 }

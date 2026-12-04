@@ -1,19 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import gsap from 'gsap'
 import runs3 from './data/runs3.json'
-import runs6 from './data/runs6.json'
+import runs5 from './data/runs5.json'
 import sym27 from './data/sym27.json'
 import { Arrow, Elbow, Head, Legend, PipeDefs } from './components/Pipes'
-import { Register, type RegisterHandle } from './components/Register'
+import { Register } from './components/Register'
 import { Compare, HeroPlan, SymbolSheet, Tally } from './components/Sheets'
-import { fmt, reduced, type Sheet, type SymSheet } from './lib/geom'
+import { reduced, type Sheet, type SymSheet } from './lib/geom'
 import { site } from './content'
 import { useSiteMotion } from './motion'
 
 const D3 = runs3 as unknown as Sheet
-const D6 = runs6 as unknown as Sheet
+const D5 = runs5 as unknown as Sheet
 const SY = sym27 as unknown as SymSheet
-const SET_FT = 18209, SET_RUNS = 16871
 
 /** Lay the riser from the hero main down to the outlet elbow, with couplings and wall straps clear of the tees. */
 function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefObject<HTMLDivElement | null>, outlet: React.RefObject<HTMLDivElement | null>) {
@@ -41,7 +40,73 @@ function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefO
   return geo
 }
 
-const menuLinks: [string, string][] = [['#demo', 'The demo'], ['#flow', 'How it works'], ['#triage', 'Triage'], ['#symbols', 'Level 1 · symbols'], ['#pipes', 'Level 2 · pipes'], ['#copilot', 'Level 3 · copilot'], ['#evidence', 'Evidence'], ['#award', 'Award'], ['#use', 'How to use it'], ['#inventors', 'Team'], ['#contact', 'Contact']]
+const menuLinks: [string, string][] = [['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
+
+const keywords = ['Quantity takeoff', 'MEP drawings', 'Symbol detection', 'CAD vector tracing', 'Page triage', 'Bill of quantities', 'Grounded AI copilot']
+
+function Hero({ mainRef }: { mainRef: React.RefObject<HTMLDivElement | null> }) {
+  const lines = useRef<SVGGElement>(null)
+  useEffect(() => {
+    const g = lines.current
+    if (!g || reduced()) return
+    const els = [...g.querySelectorAll('polyline')]
+    gsap.set(els, { strokeDasharray: 1, strokeDashoffset: 1 })
+    const tl = gsap.timeline({ delay: .15 })
+    tl.from('.hero .main-pipe', { scaleX: 0, transformOrigin: '0 50%', duration: 1, ease: 'power3.inOut' }, 0)
+      .from('.hero .marker', { clipPath: 'inset(0 100% 0 0)', duration: .7, ease: 'power3.out' }, .45)
+      .from('.hero .drop .stem, .hero .drop .cone', { scaleY: 0, transformOrigin: '50% 0', duration: .45, ease: 'power2.out' }, .8)
+      .from('.hero .drop .flange', { autoAlpha: 0, duration: .2 }, 1.2)
+      .to(els, { strokeDashoffset: 0, duration: .55, ease: 'power1.inOut', stagger: { amount: 2.4 } }, 1.1)
+      .add(() => gsap.set(els, { clearProps: 'strokeDasharray,strokeDashoffset' }))
+    return () => { tl.revert(); gsap.set(els, { clearProps: 'strokeDasharray,strokeDashoffset' }) }
+  }, [])
+  return (
+    <section className="hero" id="top" aria-labelledby="h1">
+      <p className="regd">Registered software · Team Winter Wolfs · Kongu Engineering College</p>
+      <div className="main" ref={mainRef}>
+        <span className="main-pipe steel-h" aria-hidden="true" />
+        <span className="rtee" aria-hidden="true"><span className="collar fit-v" /><span className="cone" /></span>
+        <div className="marker" aria-hidden="true">Plumbing drawing <Arrow /> bill of quantities<span className="tab" /></div>
+      </div>
+      <div className="hanger-tag"><a className="tag award-tag" href="#award"><span className="wide-only">Winner · CTD 2026 AI/ML Hackathon</span><span className="narrow-only">CTD 2026 winner</span></a></div>
+      <div className="copy">
+        <h1 id="h1">Autonomous MEP AI Takeoff <em>&amp; Copilot Studio</em></h1>
+        <p className="lede">Software that reads the plumbing, electrical and air-conditioning drawings of a building and works out, by itself, how much material the job needs and what it will cost.</p>
+        <ul className="keywords" aria-label="Keywords">{keywords.map((k) => <li key={k}>{k}</li>)}</ul>
+        <div className="actions">
+          <a className="tag" href="#result"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor" /></svg>Watch the demo</a>
+          <a className="link" href="#contact">Contact the inventors</a>
+        </div>
+      </div>
+      <div className="plan-wrap">
+        <span className="drop" aria-hidden="true"><span className="cone" /><span className="stem steel-v" /><span className="flange fit-h"><i /><i /><i /></span></span>
+        <HeroPlan d={D3} lineRef={lines} />
+      </div>
+    </section>
+  )
+}
+
+const icons = {
+  sort: <path d="M11 13h36L33 31v12l-8 4V31z" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" strokeLinejoin="round" />,
+  count: <><rect x="10" y="12" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /><rect x="33" y="12" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /><rect x="21" y="33" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /></>,
+  measure: <path d="M8 44V28c0-5 4-9 9-9h33M8 44h-0M50 13v12M44 19h12" fill="none" stroke="#15181D" strokeWidth="2.5" />,
+  ask: <><path d="M9 12h40v26H27l-10 8v-8H9z" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" strokeLinejoin="round" /><path d="M18 22h22M18 29h14" stroke="#15181D" strokeWidth="2.5" /></>,
+  export: <><rect x="10" y="10" width="38" height="38" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" /><path d="M10 22h38M10 34h38M24 10v38" stroke="#15181D" strokeWidth="2" /></>,
+}
+const stages: [keyof typeof icons, string, string, string][] = [
+  ['sort', '#stage-1', 'Sort the pages', 'Notes, legends and tables are set aside. Only the plan sheets go on.'],
+  ['count', '#stage-2', 'Count the symbols', 'Every socket, light, damper and diffuser is found and counted.'],
+  ['measure', '#stage-3', 'Measure the pipes', 'Pipe and duct runs are traced from the drawing’s own lines and measured to scale.'],
+  ['ask', '#stage-4', 'Ask and price', 'An assistant answers questions about quantities and cost from the measured data.'],
+  ['export', '#stage-5', 'Export', 'The bill of quantities is saved as a spreadsheet or a 3D building model file.'],
+]
+
+const ideas: [string, string, string][] = [
+  ['Reads the drawing’s own lines', 'CAD vector tracing', 'A PDF made in CAD software still holds every line as exact geometry. The software measures those lines directly instead of a scanned picture, so lengths come out at the true scale of the drawing.'],
+  ['Sorts the pages before reading them', 'Page triage', 'Legends, notes and tables are set aside first. A table border looks exactly like a pipe to a computer, so this one step removes a whole class of mistakes.'],
+  ['Two independent checks on every pipe', 'Rule + learned model', 'A drafting-standards rule and a trained model each pick out the pipes on a sheet. They make different mistakes, so when one misses, the other catches it.'],
+  ['An assistant that cannot invent numbers', 'Grounded AI copilot', 'The assistant never looks at the drawing and never guesses. It answers only by looking up the measured data, so every figure it gives can be traced back to a sheet.'],
+]
 
 function FlowButton({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => void }) {
   return (
@@ -69,10 +134,11 @@ function Header({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => voi
     <header className="top">
       <a className="mark" href="#top" aria-label="Autonomous MEP AI Takeoff, top of page"><i aria-hidden="true" /><b>MEP AI Takeoff</b></a>
       <nav aria-label="Sections" className="wide-nav">
-        <a href="#flow">How it works</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#award">Award</a>
-        <a href="#inventors">Team</a>
+        <a href="#problem">Problem</a>
+        <a href="#idea">Idea</a>
+        <a href="#method">Method</a>
+        <a href="#result">Result</a>
+        <a href="#inventors">Inventors</a>
         <a href="#contact">Contact</a>
         <FlowButton flow={flow} setFlow={setFlow} />
       </nav>
@@ -91,74 +157,7 @@ function Header({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => voi
   )
 }
 
-function Hero({ mainRef }: { mainRef: React.RefObject<HTMLDivElement | null> }) {
-  const reg = useRef<RegisterHandle>(null)
-  const lines = useRef<SVGGElement>(null)
-  const runsEl = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const g = lines.current
-    if (!g || reduced()) return
-    const els = [...g.querySelectorAll('polyline')]
-    const st = { v: 0 }
-    gsap.set(els, { strokeDasharray: 1, strokeDashoffset: 1 })
-    reg.current?.set(0)
-    const tl = gsap.timeline({ delay: .15 })
-    tl.from('.hero .main-pipe', { scaleX: 0, transformOrigin: '0 50%', duration: 1, ease: 'power3.inOut' }, 0)
-      .from('.hero .marker', { clipPath: 'inset(0 100% 0 0)', duration: .7, ease: 'power3.out' }, .45)
-      .from('.hero .drop .stem, .hero .drop .cone', { scaleY: 0, transformOrigin: '50% 0', duration: .45, ease: 'power2.out' }, .8)
-      .from('.hero .drop .flange', { autoAlpha: 0, duration: .2 }, 1.2)
-      .to(els, { strokeDashoffset: 0, duration: .55, ease: 'power1.inOut', stagger: { amount: 2.6 } }, 1.1)
-      .to(st, { v: 1, duration: 3, ease: 'power2.out', onUpdate() { reg.current?.set(SET_FT * st.v); if (runsEl.current) runsEl.current.textContent = fmt(SET_RUNS * st.v) } }, 1.1)
-      .add(() => gsap.set(els, { clearProps: 'strokeDasharray,strokeDashoffset' }))
-    return () => { tl.revert(); gsap.set(els, { clearProps: 'strokeDasharray,strokeDashoffset' }); reg.current?.set(SET_FT) }
-  }, [])
-  return (
-    <section className="hero" id="top" aria-labelledby="h1">
-      <div className="register" role="img" aria-label="18,209 feet of domestic cold water traced across the plumbing set">
-        <Register ref={reg} value={SET_FT} />
-        <p className="reg-l"><b><span className="wide-only">ft traced · plumbing.pdf</span><span className="narrow-only">ft · plumbing.pdf</span></b><span ref={runsEl}>{fmt(SET_RUNS)}</span> runs on 6 plan sheets</p>
-      </div>
-      <div className="main" ref={mainRef}>
-        <span className="main-pipe steel-h" aria-hidden="true" />
-        <span className="rtee" aria-hidden="true"><span className="collar fit-v" /><span className="cone" /></span>
-        <div className="marker" aria-hidden="true">Domestic cold water <Arrow /> 1/8" = 1'-0"<span className="tab" /></div>
-      </div>
-      <div className="hanger-tag"><a className="tag award-tag" href="#award"><span className="wide-only">Winner · CTD 2026 AI/ML Hackathon</span><span className="narrow-only">CTD 2026 winner</span></a></div>
-      <div className="copy">
-        <h1 id="h1">AI quantity takeoff for <em>MEP drawing sets</em></h1>
-        <p className="lede">Drop in a PDF set. Notes pages are set aside, 22 kinds of MEP symbol are counted, every pipe and duct run is measured from the drawing's own CAD lines at its scale, and a Copilot prices the bill of quantities with numbers you can trace back to the sheet.</p>
-        <div className="actions">
-          <a className="tag" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor" /></svg>Watch the demo</a>
-          <a className="link" href="#contact">Contact the inventors</a>
-        </div>
-      </div>
-      <div className="plan-wrap">
-        <span className="drop" aria-hidden="true"><span className="cone" /><span className="stem steel-v" /><span className="flange fit-h"><i /><i /><i /></span></span>
-        <HeroPlan d={D3} lineRef={lines} />
-      </div>
-    </section>
-  )
-}
-
-const icons = {
-  pdf: <><rect x="9" y="13" width="40" height="32" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" /><path d="M17 22h24M17 29h24M17 36h14" stroke="#15181D" strokeWidth="2.5" /></>,
-  triage: <path d="M11 13h36L33 31v12l-8 4V31z" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" strokeLinejoin="round" />,
-  symbols: <><rect x="10" y="12" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /><rect x="33" y="12" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /><rect x="21" y="33" width="15" height="15" fill="#F2C230" stroke="#15181D" strokeWidth="2.5" /></>,
-  pipes: <path d="M8 44V28c0-5 4-9 9-9h33M8 44h-0M50 13v12M44 19h12" fill="none" stroke="#15181D" strokeWidth="2.5" />,
-  db: <><ellipse cx="29" cy="15" rx="17" ry="6" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" /><path d="M12 15v26c0 3.3 7.6 6 17 6s17-2.7 17-6V15M12 28c0 3.3 7.6 6 17 6s17-2.7 17-6" fill="none" stroke="#15181D" strokeWidth="2.5" /></>,
-  chat: <><path d="M9 12h40v26H27l-10 8v-8H9z" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" strokeLinejoin="round" /><path d="M18 22h22M18 29h14" stroke="#15181D" strokeWidth="2.5" /></>,
-  boq: <><rect x="10" y="10" width="38" height="38" fill="#F3F0E8" stroke="#15181D" strokeWidth="2.5" /><path d="M10 22h38M10 34h38M24 10v38" stroke="#15181D" strokeWidth="2" /></>,
-}
-const stations: [keyof typeof icons, string, string][] = [
-  ['pdf', 'PDF set', 'Multi-page blueprint PDFs, as issued. PNG, TIFF and JPG also work.'],
-  ['triage', 'Triage', 'Notes, schedules and spec pages are taken out before any detector runs.'],
-  ['symbols', 'Symbols', 'Level 1 counts 22 MEP symbol classes on tiled sheets.'],
-  ['pipes', 'Pipes & ducts', 'Level 2 traces runs from the CAD vectors and measures them at the title-block scale.'],
-  ['db', 'One database', 'Every box and every run is stored with its sheet and position.'],
-  ['chat', 'Copilot', 'Level 3 answers quantity and cost questions through tools that read the database.'],
-  ['boq', 'BOQ', 'Excel, CSV and JSON, plus an IFC4 model for BIM tools.'],
-]
-const sheetsList: [number, string, string][] = [[2, 'P-2', '7,332 ft'], [3, 'P-3', '2,051 ft'], [4, 'P-4', '584 ft'], [5, 'P-5', '5,249 ft'], [6, 'P-6', '2,994 ft'], [7, 'P-7', '0 ft']]
+const sheetsList: [number, string, string][] = [[2, 'P-2', 'plan'], [3, 'P-3', 'plan'], [4, 'P-4', 'plan'], [5, 'P-5', 'plan'], [6, 'P-6', 'plan'], [7, 'P-7', 'details']]
 
 function Triage() {
   const man = useRef<HTMLDivElement>(null), fig = useRef<HTMLElement>(null), tray = useRef<HTMLDivElement>(null)
@@ -181,13 +180,13 @@ function Triage() {
       <div className="bar steel-h" style={{ ['--od' as string]: 'var(--od-branch)' }} />
       <div className="sheets">
         <div className="sh notes"><figure ref={fig}><img src="img/thumb1.jpg" alt="Sheet P-1: plumbing legend, abbreviations and general notes" /></figure><p className="lab"><b>P-1 notes</b><span>set aside</span></p></div>
-        {sheetsList.map(([n, id, ft]) => <div className="sh" key={n}><figure><img src={`img/thumb${n}.jpg`} alt={`Sheet ${id}: plumbing ${n === 7 ? 'details' : 'plan'}`} /></figure><p className="lab"><b>{id}</b><span className="num">{ft}</span></p></div>)}
+        {sheetsList.map(([n, id, ft]) => <div className="sh" key={n}><figure><img src={`img/thumb${n}.jpg`} alt={`Sheet ${id}: plumbing ${n === 7 ? 'details' : 'plan'}`} /></figure><p className="lab"><b>{id}</b><span>{ft}</span></p></div>)}
       </div>
       <div className="drain">
         <div><div className="tray" ref={tray} aria-hidden="true" /><p className="cap-l tray-l">Set aside</p></div>
         <div className="text">
-          <p className="say">A schedule's ruled border is a long, straight, dark line. To a line detector it is a pipe, so tables never reach the tracer.</p>
-          <p className="prose" style={{ marginTop: 14 }}>Phase 0 reads each page first and sets aside legends, notes, schedules and spec sheets, so no table is measured and no checkbox is counted as a symbol. On the unlabelled test sets, about 42 % of the length a tracer would otherwise have measured sat in tables, notes and details.</p>
+          <p className="say">First, each page is read and sorted. Pages of notes, legends and tables are set aside.</p>
+          <p className="prose" style={{ marginTop: 14 }}>To a computer, the ruled border of a table looks exactly like a pipe. By setting those pages aside before anything is measured, no table is ever counted as pipe and no tick box is counted as a symbol. Here the notes page P-1 drops out; plans P-2 to P-7 go on.</p>
         </div>
       </div>
     </div>
@@ -254,7 +253,6 @@ export default function App() {
   // the page is built after load, so honour a #section link once it exists
   useEffect(() => { const id = decodeURIComponent(location.hash.slice(1)); if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()) }, [])
   useEffect(() => { const v = new URLSearchParams(location.search).get('pipes'); if (v) document.documentElement.dataset.pipes = v }, [])
-  const hasVideo = !!site.demoVideo || !!site.demoYouTube
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -267,136 +265,167 @@ export default function App() {
         </div>
         <Hero mainRef={main} />
         <main id="main">
-          <section className="run-sec" id="manual" aria-labelledby="h-man">
-            <Head id="h-man" name="By hand, today" detail="days per set" />
-            <div className="manual">
-              <div className="register"><Register value={925} small /><p className="reg-l"><b>symbols to count</b>electrical set, 99 pages</p></div>
-              <div className="register"><Register value={16871} small /><p className="reg-l"><b>pipe runs to measure</b>plumbing set, 7 pages</p></div>
-              <p className="say">An estimator counts every receptacle and damper and scales every duct and pipe off the sheet, by hand, then types it all into a spreadsheet. On these two sets alone that is 925 symbols and 16,871 runs. The studio does that pass in one upload.</p>
-            </div>
-          </section>
 
-          <section className="run-sec" id="demo" aria-labelledby="h-demo">
-            <Head id="h-demo" name="The demo" detail={hasVideo ? 'one set, end to end' : 'video file pending'} valve="V-1" />
-            <div className="demo">
-              <Demo />
+          <section className="run-sec" id="problem" aria-labelledby="h-problem">
+            <Head id="h-problem" name="The problem" detail="counting by hand" major />
+            <div className="problem">
               <div>
-                <p className="say">Upload, triage, count, trace, ask, export: a real MEP drawing set run through the studio.</p>
-                <p className="prose" style={{ marginTop: 14 }}>The notes pages leave the line, symbols are boxed and counted, cold-water runs are traced from the PDF vectors, the Copilot is asked for footage and cost, and the bill of quantities goes out to Excel.</p>
+                <p className="say">Before a building is built, someone has to count everything that goes into it.</p>
+                <p className="prose" style={{ marginTop: 16 }}>MEP stands for the mechanical, electrical and plumbing parts of a building: its pipes, ducts, wiring, sockets, lights and fans. They are shown on drawings. To price the job, an estimator goes through every drawing by hand, counts each symbol, measures each pipe with a scale ruler and types the totals into a spreadsheet.</p>
+                <p className="prose">One set of drawings can take days. A missed symbol or a wrongly read scale changes the cost, and nobody can easily check where a number came from.</p>
+              </div>
+              <div className="problem-counts">
+                <p className="cap-l">On just two real drawing sets</p>
+                <div className="register"><Register value={925} small /><p className="reg-l"><b>symbols to count</b>electrical set, 99 pages</p></div>
+                <div className="register"><Register value={16871} small /><p className="reg-l"><b>pipe pieces to measure</b>plumbing set, 7 pages</p></div>
               </div>
             </div>
           </section>
 
-          <section className="run-sec" id="flow" aria-labelledby="h-flow">
-            <Head id="h-flow" name="How it flows" detail="PDF in, priced BOQ out" />
+          <section className="run-sec" id="idea" aria-labelledby="h-idea">
+            <Head id="h-idea" name="The idea" detail="what is new" major />
+            <p className="say idea-lead">Let the software read a drawing the way an engineer does, and keep every number traceable to the sheet it came from.</p>
+            <ol className="ideas">
+              {ideas.map(([h, k, p], i) => (
+                <li key={k}>
+                  <span className="n num">{i + 1}</span>
+                  <div><h3>{h}</h3><p className="kw">{k}</p><p className="prose">{p}</p></div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="run-sec" id="method" aria-labelledby="h-method">
+            <Head id="h-method" name="The method" detail="five stages" major />
+            <p className="prose method-lead">A set of drawings goes in as a PDF file. It passes through five stages, one after another, and comes out as a priced list of materials.</p>
             <div className="stations">
               <span className="line steel-h" style={{ height: 'var(--od-branch)' }} aria-hidden="true" /><span className="pulse" aria-hidden="true" />
-              {stations.map(([k, h, p]) => <div className="st" key={k}><svg className="ic" viewBox="0 0 58 58" aria-hidden="true">{icons[k]}</svg><h3>{h}</h3><p>{p}</p></div>)}
+              {stages.map(([k, href, h, p], i) => <a className="st" key={k} href={href}><svg className="ic" viewBox="0 0 58 58" aria-hidden="true">{icons[k]}</svg><span className="sn num">Stage {i + 1}</span><h3>{h}</h3><p>{p}</p></a>)}
             </div>
           </section>
 
-          <section className="run-sec" id="triage" aria-labelledby="h-triage">
-            <Head id="h-triage" name="Triage" detail="notes pages diverted" />
+          <section className="run-sec" id="stage-1" aria-labelledby="h-s1">
+            <Head id="h-s1" name="Stage 1" detail="sort the pages" />
             <Triage />
           </section>
 
-          <section className="run-sec" id="symbols" aria-labelledby="h-sym">
-            <Head id="h-sym" name="Level 1" detail="every symbol counted" />
+          <section className="run-sec" id="stage-2" aria-labelledby="h-s2">
+            <Head id="h-s2" name="Stage 2" detail="count the symbols" />
             <div className="l1">
               <div>
-                <p className="prose">Sheets are cut into overlapping tiles and run through a YOLO detector trained on 22 MEP symbol classes. A density-aware fusion merges duplicates across tiles without merging two receptacles that sit side by side on a wall.</p>
+                <p className="say">The software finds every symbol on a sheet and counts it by type.</p>
+                <p className="prose" style={{ marginTop: 14 }}>It looks at the drawing in small overlapping pieces, so even tiny symbols are seen, then joins the pieces back together without counting any symbol twice. It knows 22 kinds of symbol, from sockets and switches to fire dampers and air diffusers.</p>
                 <Tally d={SY} active={active} setActive={setActive} />
-                <p className="prose" style={{ marginTop: 18, fontSize: 15 }}>Point at or tap a row to light that symbol on the sheet.</p>
+                <p className="prose" style={{ marginTop: 14, fontSize: 15 }}>Tap a row to light that symbol on the sheet.</p>
               </div>
               <SymbolSheet d={SY} active={active} />
             </div>
           </section>
 
-          <section className="run-sec" id="pipes" aria-labelledby="h-pipes">
-            <Head id="h-pipes" name="Level 2" detail="measured from the CAD lines" />
-            <Compare d={D6} />
-            <div className="cols2">
-              <p className="prose">A PDF exported from CAD still carries every line as geometry, with its pen width, colour and dash. Level 2 reads those vectors, keeps the pipe pens, joins segments into continuous runs, collapses double-line ducts to one centreline and converts to feet with the scale read from the title block.</p>
-              <p className="prose">A stroke-style rule and a LightGBM classifier each pick the pipe lines. The classifier takes over only where the rule finds six times too little, because the two fail on different sheets: together no sheet collapses to near zero, where the rule alone left nine.</p>
+          <section className="run-sec" id="stage-3" aria-labelledby="h-s3">
+            <Head id="h-s3" name="Stage 3" detail="measure the pipes" major />
+            <div className="s3-intro">
+              <p className="say">This is the heart of the method. The software traces each pipe along the drawing’s own lines and measures it to scale.</p>
+              <p className="prose">Drag the handle across the plumbing plan below. On the left is the drawing as the engineer drew it. On the right, every pipe the software found is traced in blue: the sanitary and storm lines, their branches and the floor drains.</p>
             </div>
+            <Compare d={D5} img="img/sheet5.jpg" label="Plumbing plan P-5, first floor area B5" view={[230, 890, 1460, 860]} />
+            <ol className="how">
+              <li><b>Read the lines.</b> The drawing file is opened as geometry, not as a picture, so every line has an exact start, end, thickness and style.</li>
+              <li><b>Pick the pipes.</b> The rule and the trained model each choose which lines are pipes, ignoring walls, text and table borders.</li>
+              <li><b>Join and measure.</b> Short pieces are joined into continuous runs, double lines are reduced to one centre line, and the length is converted to feet using the scale written on the sheet.</li>
+            </ol>
           </section>
 
-          <section className="run-sec" id="copilot" aria-labelledby="h-cop">
-            <Head id="h-cop" name="Level 3" detail="the copilot prices it" major />
+          <section className="run-sec" id="stage-4" aria-labelledby="h-s4">
+            <Head id="h-s4" name="Stage 4" detail="ask and price" />
             <div className="l3">
               <div className="chat">
                 <div className="turn">
-                <p className="msg q">What is the total linear footage of Domestic Cold Water?</p>
-                <span className="tool"><i />get_level2_runs · <span className="t">4.7 s</span></span>
-                <div className="ans"><span className="big" data-to="448.09" data-dec="2" data-suf=" ft">448.09 ft</span>
-                  <table><tbody><tr><td>System</td><td>Domestic Cold Water</td></tr><tr><td>Runs</td><td className="n">219</td></tr><tr><td>Metric</td><td className="n">136.6 m</td></tr></tbody></table></div>
+                  <p className="msg q">What is the total linear footage of Domestic Cold Water?</p>
+                  <span className="tool"><i />looks up measured pipes · <span className="t">4.7 s</span></span>
+                  <div className="ans"><span className="big" data-to="448.09" data-dec="2" data-suf=" ft">448.09 ft</span>
+                    <table><tbody><tr><td>Pipe runs</td><td className="n">219</td></tr><tr><td>In metres</td><td className="n">136.6 m</td></tr></tbody></table></div>
                 </div>
                 <hr />
                 <div className="turn">
-                <p className="msg q">What is the total estimated cost of this drawing?</p>
-                <span className="tool"><i />get_combined_takeoff_summary · <span className="t">10.1 s</span></span>
-                <div className="ans"><span className="big" data-to="13550.56" data-dec="2" data-pre="$">$13,550.56</span>
-                  <table><tbody><tr><td>Includes</td><td>material + labour</td></tr><tr><td>Covers</td><td>symbols + runs</td></tr></tbody></table></div>
+                  <p className="msg q">What is the total estimated cost of this drawing?</p>
+                  <span className="tool"><i />adds up quantities and unit costs · <span className="t">10.1 s</span></span>
+                  <div className="ans"><span className="big" data-to="13550.56" data-dec="2" data-pre="$">$13,550.56</span>
+                    <table><tbody><tr><td>Includes</td><td>material and labour</td></tr></tbody></table></div>
                 </div>
-                <p className="src">Both answers recorded in the live evaluation of 2 Oct 2026 on drawing DOC_5C3F6D072B. Unit costs come from the project's sample RSMeans table and are illustrative.</p>
+                <p className="src">Real answers recorded during testing on 2 October 2026. Unit costs come from a sample cost table and are illustrative.</p>
               </div>
               <div>
-                <p className="say">The Copilot never looks at the drawing. It answers only by calling tools that read the takeoff database.</p>
-                <p className="prose" style={{ marginTop: 14 }}>A check after each answer flags any number that did not come from a tool, and questions outside takeoff and costing are refused before the agent runs. The same 15 tools are served over MCP, so any MCP client, such as Claude Desktop, can query a takeoff.</p>
+                <p className="say">Ask in plain English. The assistant answers only from what was measured.</p>
+                <p className="prose" style={{ marginTop: 14 }}>It does not look at the drawing or guess. For every question it calls a tool that reads the stored counts and lengths, and an automatic check rejects any answer whose numbers did not come from a tool. Questions that are not about quantities or cost are politely refused.</p>
               </div>
             </div>
           </section>
 
-          <section className="run-sec" id="evidence" aria-labelledby="h-ev">
-            <Head id="h-ev" name="Evidence" detail="every number with its scope" major />
-            <table className="ledger">
-              <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Measured on</th></tr></thead>
-              <tbody>
-                <tr><td>Symbol takeoff accuracy</td><td>84.11 %</td><td>6 frozen held-out sheets, 201 symbols, fresh GPU run; 95 % CI 73.3–92.9<span className="hist">20 Aug 44.18 % → 23 Aug 58.64 % → 26 Aug 80.45 % → 2 Oct 84.11 %</span></td></tr>
-                <tr><td>Count error per sheet</td><td>3.33</td><td>Mean absolute error on the same 6 sheets (207 found against 201 true)</td></tr>
-                <tr><td>Pipe &amp; duct length-F1</td><td>0.929</td><td>All 44 organiser-labelled sheets, each scored on a project the model never saw</td></tr>
-                <tr><td>Sheets near 0 %</td><td>0 of 44</td><td>With the rule and classifier together; the stroke rule alone left 9</td></tr>
-                <tr><td>Locked test sheets</td><td>95.7 %</td><td>Mean length-F1 on 9 sheets held back from all tuning</td></tr>
-                <tr><td>Copilot golden set</td><td>46/46</td><td>16 questions answered with the exact number, 30 off-topic or injection prompts refused</td></tr>
-                <tr><td>Upload pipeline</td><td>135 s → 63 s</td><td>10 real pages, parallel page pipeline, identical results</td></tr>
-              </tbody>
-            </table>
-            <p className="note">No surveyed footage exists for these drawings, so Level 2 is reported as detection quality against the organisers' per-stroke labels, not as footage accuracy. Numbers that could not be reproduced on a fresh run have been withdrawn.</p>
+          <section className="run-sec" id="stage-5" aria-labelledby="h-s5">
+            <Head id="h-s5" name="Stage 5" detail="export" />
+            <div className="exports">
+              <p className="say">The finished bill of quantities is saved in the formats the industry already uses.</p>
+              <ul className="files">
+                <li><b>Excel</b><span>for the estimator’s spreadsheet</span></li>
+                <li><b>CSV</b><span>for any other software</span></li>
+                <li><b>JSON</b><span>for developers</span></li>
+                <li><b>IFC</b><span>a 3D building model for BIM tools such as Revit</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section className="run-sec" id="result" aria-labelledby="h-result">
+            <Head id="h-result" name="The result" detail="drawings in, priced list out" valve="V-1" major />
+            <div className="demo">
+              <Demo />
+              <div>
+                <p className="say">What took days by hand becomes one upload.</p>
+                <ul className="gets">
+                  <li>Counts of every symbol, sheet by sheet</li>
+                  <li>Lengths of every pipe and duct, to scale</li>
+                  <li>A cost estimate the user can question</li>
+                  <li>Every number traceable to its drawing</li>
+                </ul>
+              </div>
+            </div>
+            <p className="trust">Tested on drawings the software had never seen before: it counted symbols with <b>84 %</b> accuracy and matched the true pipe lines with a score of <b>0.93</b> out of 1.</p>
+            <details className="tech">
+              <summary>Technical evidence for specialists</summary>
+              <table className="ledger">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Measured on</th></tr></thead>
+                <tbody>
+                  <tr><td>Symbol takeoff accuracy</td><td>84.11 %</td><td>6 held-out sheets, 201 symbols; 95 % CI 73.3–92.9 (baseline 44.18 %)</td></tr>
+                  <tr><td>Pipe &amp; duct length-F1</td><td>0.929</td><td>44 organiser-labelled sheets, each scored on a project the model never saw</td></tr>
+                  <tr><td>Locked test sheets</td><td>95.7 %</td><td>Mean length-F1 on 9 sheets held back from all tuning</td></tr>
+                  <tr><td>Copilot test questions</td><td>46/46</td><td>16 answered with the exact number, 30 off-topic or injection prompts refused</td></tr>
+                </tbody>
+              </table>
+              <p className="note">No surveyed footage exists for these drawings, so pipe results are reported as detection quality, not footage accuracy.</p>
+            </details>
           </section>
 
           <section className="run-sec" id="award" aria-labelledby="h-aw">
-            <Head id="h-aw" name="CTD 2026" detail="AI/ML hackathon winner" />
+            <Head id="h-aw" name="Awards" detail="CTD 2026 AI/ML hackathon winner" />
             <div className="award">
               <figure className="a1"><img src="img/ctd-stage.jpg" alt="Team Winter Wolfs on stage at Construction Technology Day 2026 holding the AI/ML Hackathon Winner cheque" loading="lazy" /></figure>
               <figure><img src="img/college-cheque.jpg" alt="The team presenting the winner's cheque at Kongu Engineering College" loading="lazy" /></figure>
               <figure><img src="img/ctd-audience.jpg" alt="Team members in the audience at Construction Technology Day 2026" loading="lazy" /></figure>
             </div>
             <div className="award-text">
-              <p className="cheque"><span className="num">₹1,00,000</span><b>AI/ML Hackathon Winner</b></p>
-              <p className="prose">Construction Technology Day 2026, organised by CTAI, the Construction Technology Alliance Institute. The track was Design Management for MEP with AI: count the symbols, measure the runs, and build a copilot over the result. Team Winter Wolfs delivered all three levels as one system.</p>
+              <p className="cheque"><span className="num">₹1,00,000</span><b>Winner, AI/ML Hackathon</b></p>
+              <p className="prose">Construction Technology Day 2026, organised by CTAI, the Construction Technology Alliance Institute. The challenge was to count the symbols on MEP drawings, measure the pipes and ducts, and build an assistant on top of the results. Team Winter Wolfs delivered all three as one working system.</p>
             </div>
-          </section>
-
-          <section className="run-sec" id="use" aria-labelledby="h-use">
-            <Head id="h-use" name="How to use it" detail="four steps" />
-            <ol className="steps">
-              <li className="step"><h3><span>1</span>Upload</h3><p>Drag a PDF set into the studio, up to 500 MB. Pages are triaged and processed in parallel.</p></li>
-              <li className="step"><h3><span>2</span>Review</h3><p>Pan and zoom each sheet with symbol boxes and traced runs drawn over it. Fix the scale if a sheet has none.</p></li>
-              <li className="step"><h3><span>3</span>Ask</h3><p>Ask for counts, footage, cost or a comparison between revisions. Every answer shows the tool it used.</p></li>
-              <li className="step"><h3><span>4</span>Export</h3><p>Download the bill of quantities as Excel, CSV or JSON, or an IFC4 model for Revit and other BIM tools.</p></li>
-            </ol>
           </section>
 
           <section className="run-sec" id="inventors" aria-labelledby="h-inv">
             <Head id="h-inv" name="Inventors" detail="team winter wolfs" />
-            {site.inventors.length > 0
-              ? <ul className="crew">{site.inventors.map((p) => (
-                  <li key={p.name}>
-                    {p.photo && <figure><img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" /></figure>}
-                    <b>{p.name}</b>
-                    <span>{[p.role, p.dept].filter(Boolean).join(' · ') || 'Team Winter Wolfs'}<br />Kongu Engineering College</span>
-                  </li>))}</ul>
-              : <div className="slot-frame"><span className="sheet-id">Pending · certificate list</span><p className="slotnote">The inventors' names, designations and departments will be listed here exactly as they appear on the copyright certificate.</p></div>}
+            <ul className="crew">{site.inventors.map((p) => (
+              <li key={p.name}>
+                {p.photo && <figure><img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" /></figure>}
+                <b>{p.name}</b>
+                <span>{[p.role, p.dept].filter(Boolean).join(' · ') || 'Team Winter Wolfs'}<br />Kongu Engineering College</span>
+              </li>))}</ul>
           </section>
 
           <section className="run-sec" id="contact" aria-labelledby="h-con">
@@ -408,7 +437,7 @@ export default function App() {
           <Elbow />
           <span className="run steel-h" />
           <span className="flange fit-v" />
-          <div className="plate"><span className="hooks" /><span className="band"><Legend name="BOQ out" detail="Excel · CSV · JSON · IFC4" /></span></div>
+          <div className="plate"><span className="hooks" /><span className="band"><Legend name="BOQ out" detail="Excel · CSV · JSON · IFC" /></span></div>
         </div>
       </div>
       <footer className="end">
@@ -417,11 +446,10 @@ export default function App() {
             <p className="copyr">© copyright {site.year}. registered ({site.registration || `L-_____/${site.year}`})</p>
             <small>Autonomous MEP AI Takeoff &amp; Copilot Studio · Team Winter Wolfs · Kongu Engineering College</small>
           </div>
-          <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#evidence">Evidence</a><a href="#award">Award</a></nav>
-          <nav aria-label="Footer, people"><a href="#inventors">Inventors</a><a href="#contact">Contact</a></nav>
+          <nav aria-label="Footer"><a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#method">Method</a><a href="#result">Result</a></nav>
+          <nav aria-label="Footer, people"><a href="#award">Awards</a><a href="#inventors">Inventors</a><a href="#contact">Contact</a></nav>
         </div>
       </footer>
     </>
   )
 }
-

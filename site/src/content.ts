@@ -13,9 +13,9 @@ export const site = {
   year: 2026,
   /** Team members, with photos in public/img/team/. Add role/dept exactly as on the certificate when available. */
   inventors: [
-    { name: 'Sanjay C', photo: 'img/team/sanjay-c.jpg', role: '', dept: '' },
-    { name: 'Subicharan Ravishankar', photo: 'img/team/subicharan-ravishankar.jpg', role: '', dept: '' },
     { name: 'Vijayakanth V', photo: 'img/team/vijayakanth-v.jpg', role: '', dept: '' },
+    { name: 'Subicharan Ravishankar', photo: 'img/team/subicharan-ravishankar.jpg', role: '', dept: '' },
+    { name: 'Sanjay C', photo: 'img/team/sanjay-c.jpg', role: '', dept: '' },
   ] as { name: string; photo?: string; role: string; dept: string }[],
   contact: {
     name: 'Dr. G. S. Rampradheep',

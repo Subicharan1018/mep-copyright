@@ -66,7 +66,7 @@ export function useSiteMotion(page: RefObject<HTMLDivElement | null>) {
     }
 
     // meters roll up when they come into view
-    q('.manual .reg').forEach((reg) => {
+    q('.problem-counts .reg').forEach((reg) => {
       const to = Number((reg as HTMLElement).dataset.to), st = { v: 0 }
       paintReg(reg, 0)
       gsap.to(st, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: () => paintReg(reg, st.v), scrollTrigger: { trigger: reg, start: 'top 85%', once: true } })
