@@ -8,7 +8,7 @@ export const site = {
   /** YouTube video id of the demo (from https://youtu.be/<id>). Used when demoVideo is empty. */
   demoYouTube: '9kvhylV-u98' as string,
   demoPoster: 'img/sym27.jpg',
-  /** Exactly as printed on the copyright certificate, e.g. 'L-140582/2024'. */
+  /** Leave empty until the copyright is registered; then the number exactly as on the certificate, e.g. 'L-140582/2026'. */
   registration: '' as string,
   year: 2026,
   /** Team members, with photos in public/img/team/. Add role/dept exactly as on the certificate when available. */

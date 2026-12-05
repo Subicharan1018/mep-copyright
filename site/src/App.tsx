@@ -62,7 +62,7 @@ function Hero({ mainRef }: { mainRef: React.RefObject<HTMLDivElement | null> }) 
   }, [])
   return (
     <section className="hero" id="top" aria-labelledby="h1">
-      <p className="regd">Registered software by Team Winter Wolfs, Kongu Engineering College. Winner of the <a href="#award">CTD 2026 AI/ML Hackathon</a>.</p>
+      <p className="regd">Original software by Team Winter Wolfs, Kongu Engineering College. Winner of the <a href="#award">CTD 2026 AI/ML Hackathon</a>.</p>
       <div className="main" ref={mainRef}>
         <span className="main-pipe steel-h" aria-hidden="true" />
         <span className="rtee" aria-hidden="true"><span className="collar fit-v" /><span className="cone" /></span>
@@ -443,7 +443,7 @@ export default function App() {
       <footer className="end">
         <div className="end-grid">
           <div>
-            <p className="copyr">© copyright {site.year}. registered ({site.registration || `L-_____/${site.year}`})</p>
+            <p className="copyr">© {site.year} Team Winter Wolfs, Kongu Engineering College. All rights reserved.{site.registration && ` Copyright registration ${site.registration}.`}</p>
             <small>Autonomous MEP AI Takeoff &amp; Copilot Studio · Team Winter Wolfs · Kongu Engineering College</small>
           </div>
           <nav aria-label="Footer"><a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#method">Method</a><a href="#result">Result</a></nav>
