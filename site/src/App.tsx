@@ -40,7 +40,7 @@ function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefO
   return geo
 }
 
-const menuLinks: [string, string][] = [['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#screens', 'Screens'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
+const menuLinks: [string, string][] = [['#work', 'The work'], ['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#screens', 'Screens'], ['#use', 'How to use it'], ['#scope', 'What it covers'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
 
 const keywords = ['quantity takeoff', 'MEP drawings', 'symbol detection', 'CAD vector tracing', 'page triage', 'bill of quantities', 'grounded AI copilot']
 
@@ -100,6 +100,29 @@ const stages: [keyof typeof icons, string, string, string][] = [
   ['export', '#stage-5', 'Export', 'The bill of quantities is saved as a spreadsheet or a 3D building model file.'],
 ]
 
+const particulars: [string, string][] = [
+  ['Title of the work', 'Autonomous MEP AI Takeoff & Copilot Studio'],
+  ['Class of work', 'Computer software (literary work)'],
+  ['Version', 'CTD 2026 hackathon build'],
+  ['Programming languages', 'Python; HTML, CSS and JavaScript for the user interface'],
+  ['Main components used', 'PyMuPDF, PyTorch with Ultralytics YOLO, LightGBM, LangGraph, FastMCP, FastAPI, SQLite'],
+  ['Authors', 'Vijayakanth V, Subicharan Ravishankar, Sanjay C'],
+  ['Applicant', 'The authors, jointly'],
+  ['Institution', 'Kongu Engineering College'],
+  ['Year of creation', '2026'],
+  ['Status', 'Unpublished. The source code is held in a private repository. Copyright application to be filed.'],
+]
+
+const scope: [string, string][] = [
+  ['Page triage module', 'reads every page of a drawing set and sets aside notes, legends, schedules and tables'],
+  ['Symbol detection module', 'tiles each sheet, detects and counts 22 classes of MEP symbol, and merges duplicates'],
+  ['Linear measurement module', 'extracts CAD vector lines, selects pipe and duct lines with a rule and a trained model, joins them into runs and measures them at the drawing scale'],
+  ['Takeoff database', 'stores every symbol and run with its sheet, position and size'],
+  ['Copilot and tool server', 'an AI assistant and a set of engineering tools that answer quantity and cost questions only from the stored data'],
+  ['Exporters', 'Excel, CSV and JSON bills of quantities and an IFC 3D building model'],
+  ['User interface', 'the studio, drawing viewer, method comparison page and 3D model viewer, with their designed screens and layouts'],
+]
+
 const screens: [string, string, string][] = [
   ['img/screens/vis-plumbing.jpg', 'Measuring: plumbing plan P-5 with every traced pipe drawn in blue', 'The software’s drawing viewer showing plumbing plan P-5 with the traced pipe runs overlaid in blue'],
   ['img/screens/vis-electrical.jpg', 'Counting: an electrical plan with each detected symbol boxed', 'The drawing viewer showing an electrical plan with detected symbols boxed and labelled'],
@@ -113,6 +136,23 @@ const ideas: [string, string, string][] = [
   ['Two independent checks on every pipe', 'Rule + learned model', 'A drafting-standards rule and a trained model each pick out the pipes on a sheet. They make different mistakes, so when one misses, the other catches it.'],
   ['An assistant that cannot invent numbers', 'Grounded AI copilot', 'The assistant never looks at the drawing and never guesses. It answers only by looking up the measured data, so every figure it gives can be traced back to a sheet.'],
 ]
+
+/** How the parts fit together: two lanes after triage, one database, the copilot, the outputs. */
+function Architecture() {
+  return (
+    <figure className="arch" aria-label="Architecture of the software">
+      <div className="node in"><b>Drawing set</b><span>PDF from CAD software</span></div>
+      <div className="node"><b>Page triage</b><span>notes, legends and tables set aside</span></div>
+      <div className="lanes">
+        <div className="node"><b>Symbol detection</b><span>sheet tiles → YOLO detectors → duplicate fusion → per-class thresholds</span></div>
+        <div className="node"><b>Pipe and duct measurement</b><span>CAD vectors → stroke rule + LightGBM model → joined runs and centre lines → scale from the title block</span></div>
+      </div>
+      <div className="node"><b>Takeoff database</b><span>every symbol and run, with sheet and position</span></div>
+      <div className="node"><b>Copilot</b><span>LangGraph agent, MCP tool server, scope guard, number check</span></div>
+      <div className="node out"><b>Outputs</b><span>Excel, CSV, JSON, IFC 3D model; web viewer</span></div>
+    </figure>
+  )
+}
 
 function FlowButton({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => void }) {
   return (
@@ -226,7 +266,7 @@ function Contact() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const body = `${f.get('msg')}\n\n— ${f.get('name')} (${f.get('email')})`
-    window.location.href = `mailto:${c.email}?subject=${encodeURIComponent('MEP AI Takeoff: enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${c.email}?subject=${encodeURIComponent('MEP AI Takeoff: research collaboration enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
   return (
@@ -239,11 +279,11 @@ function Contact() {
           <dt>Phone</dt><dd><a href={`tel:${c.tel}`}>{c.phone}</a></dd>
         </dl>
       </div>
-      <form onSubmit={submit} aria-label="Write to the inventors">
+      <form onSubmit={submit} aria-label="Write to the team about research or academic collaboration">
         <label>Your name<input name="name" autoComplete="name" required /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-        <label>What would you like to talk about?<textarea name="msg" placeholder="A pilot on your drawings, licensing, research collaboration…" required /></label>
-        <div><button className="tag" type="submit">Write the email</button></div>
+        <label>Your message<textarea name="msg" placeholder="Your institution and the research or academic work you have in mind" required /></label>
+        <div><button className="tag" type="submit">Send by email</button></div>
         <p className="form-msg" role="status">{sent ? `Your email app should open with the message addressed to ${c.email}. If it did not, write to that address directly.` : 'This opens your email app with the message ready to send.'}</p>
       </form>
     </div>
@@ -272,6 +312,13 @@ export default function App() {
         </div>
         <Hero mainRef={main} />
         <main id="main">
+
+          <section className="run-sec" id="work" aria-labelledby="h-work">
+            <Head id="h-work" title="Particulars of the work" major />
+            <dl className="particulars">
+              {particulars.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </section>
 
           <section className="run-sec" id="problem" aria-labelledby="h-problem">
             <Head id="h-problem" title="The problem" major />
@@ -310,6 +357,8 @@ export default function App() {
               <span className="line steel-h" style={{ height: 'var(--od-branch)' }} aria-hidden="true" /><span className="pulse" aria-hidden="true" />
               {stages.map(([k, href, h, p], i) => <a className="st" key={k} href={href}><svg className="ic" viewBox="0 0 58 58" aria-hidden="true">{icons[k]}</svg><h3><span className="sn">{i + 1}</span>{h}</h3><p>{p}</p></a>)}
             </div>
+            <h3 className="sub-h">How the parts fit together</h3>
+            <Architecture />
           </section>
 
           <section className="run-sec" id="stage-1" aria-labelledby="h-s1">
@@ -426,6 +475,25 @@ export default function App() {
             </div>
           </section>
 
+          <section className="run-sec" id="use" aria-labelledby="h-use">
+            <Head id="h-use" title="How to use it" />
+            <ol className="steps">
+              <li className="step"><h3><span>1</span>Upload</h3><p>Open the studio in a web browser and upload a drawing set as a PDF (PNG, TIFF and JPG also work, up to 500 MB). Pages are sorted and processed automatically.</p></li>
+              <li className="step"><h3><span>2</span>Review</h3><p>Open the viewer to check each sheet, with detected symbols boxed and traced pipes drawn over the drawing. A sheet without a printed scale can be given one.</p></li>
+              <li className="step"><h3><span>3</span>Ask</h3><p>Type a question such as “how many fire dampers?” or “what is the total cost?”. Each answer shows which tool produced the number.</p></li>
+              <li className="step"><h3><span>4</span>Export</h3><p>Download the bill of quantities as Excel, CSV or JSON, or the 3D building model as an IFC file.</p></li>
+            </ol>
+          </section>
+
+          <section className="run-sec" id="scope" aria-labelledby="h-scope">
+            <Head id="h-scope" title="What this work covers" />
+            <p className="say scope-lead">The work is the software as a whole and each of its parts, alone or in any combination.</p>
+            <ul className="scope">
+              {scope.map(([h, p]) => <li key={h}><b>{h}</b><span>{p}</span></li>)}
+            </ul>
+            <p className="prose scope-note">It covers the source code in whole or in part, its structure and organisation, the designed screens and output formats, and this written description, including any copy, translation, adaptation or modified version. The software works on any MEP drawing set of the same kind; the results quoted on this page were measured on the drawing sets named with them.</p>
+          </section>
+
           <section className="run-sec" id="award" aria-labelledby="h-aw">
             <Head id="h-aw" title="Awards" />
             <div className="award">
@@ -445,12 +513,13 @@ export default function App() {
               <li key={p.name}>
                 {p.photo && <figure><img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" /></figure>}
                 <b>{p.name}</b>
-                <span>{[p.role, p.dept].filter(Boolean).join(' · ') || 'Team Winter Wolfs'}<br />Kongu Engineering College</span>
+                <span>{[p.role, p.dept].filter(Boolean).join(' · ') || 'Author · Team Winter Wolfs'}<br />Kongu Engineering College</span>
               </li>))}</ul>
           </section>
 
           <section className="run-sec" id="contact" aria-labelledby="h-con">
             <Head id="h-con" title="Contact" />
+            <p className="prose contact-lead">For academic or research collaboration on this work, write to the team’s faculty contact at Kongu Engineering College.</p>
             <Contact />
           </section>
         </main>
