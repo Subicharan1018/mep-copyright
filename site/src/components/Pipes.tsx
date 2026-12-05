@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 
 export const Arrow = () => (
   <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M0 7h28V0l12 10-12 10v-7H0z" fill="currentColor" /></svg>
@@ -61,21 +60,16 @@ export function Hanger({ x }: { x: string }) {
   )
 }
 
-type HeadProps = { id: string; name: string; detail: string; valve?: string; major?: boolean; children?: ReactNode }
-/** Section head: socket tee off the riser, thin steel branch with hanger and end cap, marker plate hung below it. */
-export function Head({ id, name, detail, valve, major }: HeadProps) {
+type HeadProps = { id: string; title: string; n?: number; major?: boolean }
+/** Section head: a branch tees off the riser and runs across as the section line; the heading sits below it. */
+export function Head({ id, title, n, major }: HeadProps) {
   return (
     <div className={'head' + (major ? ' major' : '')}>
       <span className="br steel-h" aria-hidden="true" />
       <span className="cap fit-h" aria-hidden="true" />
       <span className="tee fit-v" aria-hidden="true" />
       <span className="hub fit-h" aria-hidden="true" />
-      <Hanger x="calc(100% - 18%)" />
-      {valve && <GateValve id={valve} x="calc(100% - 9%)" />}
-      <div className="plate">
-        <span className="hooks" aria-hidden="true" />
-        <h2 className="band" id={id}><Legend name={name} detail={detail} /></h2>
-      </div>
+      <h2 className="sec-h" id={id}>{n !== undefined && <span className="n">{n}</span>}{title}</h2>
     </div>
   )
 }

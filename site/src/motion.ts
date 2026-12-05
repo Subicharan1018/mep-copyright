@@ -45,12 +45,10 @@ export function useSiteMotion(page: RefObject<HTMLDivElement | null>) {
     // section heads: branch drafted, fittings appear, plate settles
     q('.head').forEach((head) => {
       const h = gsap.utils.selector(head)
-      const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 82%', once: true } })
-      tl.from(h('.tee, .hub'), { autoAlpha: 0, duration: .25, ease: 'power1.out' })
-        .from(h('.br'), { scaleX: 0, transformOrigin: '0 50%', duration: .8, ease: 'power3.inOut' }, '<.05')
-        .from(h('.cap, .hanger, .valve'), { autoAlpha: 0, duration: .3, stagger: .08, ease: 'power1.out' }, '-=.25')
-        .from(h('.plate'), { y: -16, autoAlpha: 0, duration: .6, ease: EASE }, '-=.45')
-        .from(h('.plate .band'), { rotation: -1.6, transformOrigin: '20% 0', duration: .9, ease: 'elastic.out(1,.55)' }, '<')
+      const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%', once: true } })
+      tl.from(h('.tee, .hub'), { autoAlpha: 0, duration: .2, ease: 'power1.out' })
+        .from(h('.br'), { scaleX: 0, transformOrigin: '0 50%', duration: .7, ease: 'power3.inOut' }, '<')
+        .from(h('.cap'), { autoAlpha: 0, duration: .2 }, '-=.15')
     })
 
     // stations: a pulse runs the line PDF → BOQ and lights each station as it passes

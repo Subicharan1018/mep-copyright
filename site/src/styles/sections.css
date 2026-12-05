@@ -341,3 +341,42 @@ html.menu-open{overflow:hidden}
   .ideas li{padding:22px 0}
   .problem-counts{padding:18px}
 }
+
+/* ---------- anti-template pass: type does the hierarchy, not plates and pills ---------- */
+.head{padding-top:calc(var(--pipe-y) + var(--od-branch)/2 + 26px)}
+.sec-h{margin-left:calc(var(--od-riser)/2 + var(--gut));font-weight:800;font-stretch:82%;font-size:clamp(36px,3.8vw,58px);line-height:1;letter-spacing:-.015em;color:var(--ink);text-transform:none}
+.head.major .sec-h{font-size:clamp(44px,5vw,76px)}
+.sec-h .n{color:var(--blue);margin-right:.32em;font-weight:700}
+.run-sec{padding-top:clamp(40px,4.5vw,72px)}
+.run-sec:has(.head.major){padding-top:clamp(72px,8vw,128px)}
+.hero .regd{font-weight:400;font-stretch:100%;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink-2);max-width:46ch}
+.hero .regd a{color:var(--ink);font-weight:600}
+.keywords{display:block;font-size:15px;line-height:1.55;color:var(--ink-2);max-width:56ch}
+.keywords b{color:var(--ink);font-weight:700}
+.ideas li{display:block}
+.ideas h3{margin-bottom:10px}
+.kw{display:block;background:none;padding:0;margin:12px 0 0;font-weight:600;font-stretch:100%;font-size:14px;letter-spacing:0;text-transform:none;color:var(--blue)}
+.st h3{display:flex;gap:.4em;align-items:baseline}
+.st .sn{display:inline;margin:0;font:inherit;color:var(--blue)}
+.problem-counts{padding:0;border:0;background:none;gap:26px}
+.counts-l{font-size:15px;color:var(--ink-2);margin:0}
+.sheet-id{font-weight:600;font-stretch:100%;font-size:13px;letter-spacing:0;text-transform:none}
+.tray-l{text-transform:none;letter-spacing:0;font-weight:600;font-stretch:100%}
+@media (max-width:600px){
+  .sec-h{font-size:34px;margin-left:var(--gut)}
+  .head.major .sec-h{font-size:42px}
+}
+/* nav as plain links, captions in sentence case, no ornamental straps */
+.top nav{gap:4px}
+.top nav a{background:none;border:0;color:var(--ink);font-weight:600;font-stretch:100%;font-size:15px;letter-spacing:0;text-transform:none;height:auto;padding:10px 10px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.3em;transition:text-decoration-color .15s ease}
+@media (hover:hover){.top nav a:hover{filter:none;text-decoration-color:var(--blue)}}
+.flowbtn{font-weight:600;font-stretch:100%;font-size:13px;letter-spacing:0;text-transform:none}
+.reg-l{font-weight:400;font-stretch:100%;font-size:15px;letter-spacing:0;text-transform:none}
+.reg-l b{font-weight:700}
+.strap{display:none}
+.hero{min-height:auto;padding-bottom:24px}
+.menu nav a{background:none;border:0;border-bottom:1px solid var(--paper-3);color:var(--ink);font-weight:700;font-stretch:85%;font-size:26px;letter-spacing:-.01em;text-transform:none;width:100%;padding:0}
+/* monospace only for measured values */
+.tool{font:600 13px var(--sans)}
+.files b{font:700 19px var(--sans);font-stretch:85%;color:var(--blue)}
+.how li::before{font:700 22px var(--sans);font-stretch:85%}

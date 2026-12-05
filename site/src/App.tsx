@@ -42,7 +42,7 @@ function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefO
 
 const menuLinks: [string, string][] = [['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
 
-const keywords = ['Quantity takeoff', 'MEP drawings', 'Symbol detection', 'CAD vector tracing', 'Page triage', 'Bill of quantities', 'Grounded AI copilot']
+const keywords = ['quantity takeoff', 'MEP drawings', 'symbol detection', 'CAD vector tracing', 'page triage', 'bill of quantities', 'grounded AI copilot']
 
 function Hero({ mainRef }: { mainRef: React.RefObject<HTMLDivElement | null> }) {
   const lines = useRef<SVGGElement>(null)
@@ -62,17 +62,16 @@ function Hero({ mainRef }: { mainRef: React.RefObject<HTMLDivElement | null> }) 
   }, [])
   return (
     <section className="hero" id="top" aria-labelledby="h1">
-      <p className="regd">Registered software · Team Winter Wolfs · Kongu Engineering College</p>
+      <p className="regd">Registered software by Team Winter Wolfs, Kongu Engineering College. Winner of the <a href="#award">CTD 2026 AI/ML Hackathon</a>.</p>
       <div className="main" ref={mainRef}>
         <span className="main-pipe steel-h" aria-hidden="true" />
         <span className="rtee" aria-hidden="true"><span className="collar fit-v" /><span className="cone" /></span>
         <div className="marker" aria-hidden="true">Plumbing drawing <Arrow /> bill of quantities<span className="tab" /></div>
       </div>
-      <div className="hanger-tag"><a className="tag award-tag" href="#award"><span className="wide-only">Winner · CTD 2026 AI/ML Hackathon</span><span className="narrow-only">CTD 2026 winner</span></a></div>
       <div className="copy">
         <h1 id="h1">Autonomous MEP AI Takeoff <em>&amp; Copilot Studio</em></h1>
         <p className="lede">Software that reads the plumbing, electrical and air-conditioning drawings of a building and works out, by itself, how much material the job needs and what it will cost.</p>
-        <ul className="keywords" aria-label="Keywords">{keywords.map((k) => <li key={k}>{k}</li>)}</ul>
+        <p className="keywords"><b>Keywords:</b> {keywords.join(", ")}</p>
         <div className="actions">
           <a className="tag" href="#result"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor" /></svg>Watch the demo</a>
           <a className="link" href="#contact">Contact the inventors</a>
@@ -267,7 +266,7 @@ export default function App() {
         <main id="main">
 
           <section className="run-sec" id="problem" aria-labelledby="h-problem">
-            <Head id="h-problem" name="The problem" detail="counting by hand" major />
+            <Head id="h-problem" title="The problem" major />
             <div className="problem">
               <div>
                 <p className="say">Before a building is built, someone has to count everything that goes into it.</p>
@@ -275,7 +274,7 @@ export default function App() {
                 <p className="prose">One set of drawings can take days. A missed symbol or a wrongly read scale changes the cost, and nobody can easily check where a number came from.</p>
               </div>
               <div className="problem-counts">
-                <p className="cap-l">On just two real drawing sets</p>
+                <p className="counts-l">On just two real drawing sets:</p>
                 <div className="register"><Register value={925} small /><p className="reg-l"><b>symbols to count</b>electrical set, 99 pages</p></div>
                 <div className="register"><Register value={16871} small /><p className="reg-l"><b>pipe pieces to measure</b>plumbing set, 7 pages</p></div>
               </div>
@@ -283,34 +282,35 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="idea" aria-labelledby="h-idea">
-            <Head id="h-idea" name="The idea" detail="what is new" major />
-            <p className="say idea-lead">Let the software read a drawing the way an engineer does, and keep every number traceable to the sheet it came from.</p>
+            <Head id="h-idea" title="The idea" major />
+            <p className="say idea-lead">The software reads a drawing the way an engineer does, and every number it produces can be traced back to the sheet it came from. Four things make this approach new.</p>
             <ol className="ideas">
-              {ideas.map(([h, k, p], i) => (
+              {ideas.map(([h, k, p]) => (
                 <li key={k}>
-                  <span className="n num">{i + 1}</span>
-                  <div><h3>{h}</h3><p className="kw">{k}</p><p className="prose">{p}</p></div>
+                  <h3>{h}</h3>
+                  <p className="prose">{p}</p>
+                  <p className="kw">Keyword: {k}</p>
                 </li>
               ))}
             </ol>
           </section>
 
           <section className="run-sec" id="method" aria-labelledby="h-method">
-            <Head id="h-method" name="The method" detail="five stages" major />
+            <Head id="h-method" title="The method" major />
             <p className="prose method-lead">A set of drawings goes in as a PDF file. It passes through five stages, one after another, and comes out as a priced list of materials.</p>
             <div className="stations">
               <span className="line steel-h" style={{ height: 'var(--od-branch)' }} aria-hidden="true" /><span className="pulse" aria-hidden="true" />
-              {stages.map(([k, href, h, p], i) => <a className="st" key={k} href={href}><svg className="ic" viewBox="0 0 58 58" aria-hidden="true">{icons[k]}</svg><span className="sn num">Stage {i + 1}</span><h3>{h}</h3><p>{p}</p></a>)}
+              {stages.map(([k, href, h, p], i) => <a className="st" key={k} href={href}><svg className="ic" viewBox="0 0 58 58" aria-hidden="true">{icons[k]}</svg><h3><span className="sn">{i + 1}</span>{h}</h3><p>{p}</p></a>)}
             </div>
           </section>
 
           <section className="run-sec" id="stage-1" aria-labelledby="h-s1">
-            <Head id="h-s1" name="Stage 1" detail="sort the pages" />
+            <Head id="h-s1" n={1} title="Sort the pages" />
             <Triage />
           </section>
 
           <section className="run-sec" id="stage-2" aria-labelledby="h-s2">
-            <Head id="h-s2" name="Stage 2" detail="count the symbols" />
+            <Head id="h-s2" n={2} title="Count the symbols" />
             <div className="l1">
               <div>
                 <p className="say">The software finds every symbol on a sheet and counts it by type.</p>
@@ -323,9 +323,9 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="stage-3" aria-labelledby="h-s3">
-            <Head id="h-s3" name="Stage 3" detail="measure the pipes" major />
+            <Head id="h-s3" n={3} title="Measure the pipes" />
             <div className="s3-intro">
-              <p className="say">This is the heart of the method. The software traces each pipe along the drawing’s own lines and measures it to scale.</p>
+              <p className="say">The software follows each pipe along the drawing’s own lines and measures it at the drawing’s scale.</p>
               <p className="prose">Drag the handle across the plumbing plan below. On the left is the drawing as the engineer drew it. On the right, every pipe the software found is traced in blue: the sanitary and storm lines, their branches and the floor drains.</p>
             </div>
             <Compare d={D5} img="img/sheet5.jpg" label="Plumbing plan P-5, first floor area B5" view={[230, 890, 1460, 860]} />
@@ -337,7 +337,7 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="stage-4" aria-labelledby="h-s4">
-            <Head id="h-s4" name="Stage 4" detail="ask and price" />
+            <Head id="h-s4" n={4} title="Ask and price" />
             <div className="l3">
               <div className="chat">
                 <div className="turn">
@@ -363,7 +363,7 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="stage-5" aria-labelledby="h-s5">
-            <Head id="h-s5" name="Stage 5" detail="export" />
+            <Head id="h-s5" n={5} title="Export the bill of quantities" />
             <div className="exports">
               <p className="say">The finished bill of quantities is saved in the formats the industry already uses.</p>
               <ul className="files">
@@ -376,11 +376,11 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="result" aria-labelledby="h-result">
-            <Head id="h-result" name="The result" detail="drawings in, priced list out" valve="V-1" major />
+            <Head id="h-result" title="The result" major />
             <div className="demo">
               <Demo />
               <div>
-                <p className="say">What took days by hand becomes one upload.</p>
+                <p className="say">A set of drawings goes in. A priced list of materials comes out.</p>
                 <ul className="gets">
                   <li>Counts of every symbol, sheet by sheet</li>
                   <li>Lengths of every pipe and duct, to scale</li>
@@ -406,7 +406,7 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="award" aria-labelledby="h-aw">
-            <Head id="h-aw" name="Awards" detail="CTD 2026 AI/ML hackathon winner" />
+            <Head id="h-aw" title="Awards" />
             <div className="award">
               <figure className="a1"><img src="img/ctd-stage.jpg" alt="Team Winter Wolfs on stage at Construction Technology Day 2026 holding the AI/ML Hackathon Winner cheque" loading="lazy" /></figure>
               <figure><img src="img/college-cheque.jpg" alt="The team presenting the winner's cheque at Kongu Engineering College" loading="lazy" /></figure>
@@ -419,7 +419,7 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="inventors" aria-labelledby="h-inv">
-            <Head id="h-inv" name="Inventors" detail="team winter wolfs" />
+            <Head id="h-inv" title="Inventors" />
             <ul className="crew">{site.inventors.map((p) => (
               <li key={p.name}>
                 {p.photo && <figure><img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" /></figure>}
@@ -429,7 +429,7 @@ export default function App() {
           </section>
 
           <section className="run-sec" id="contact" aria-labelledby="h-con">
-            <Head id="h-con" name="Contact" detail="kongu engineering college" valve="V-2" />
+            <Head id="h-con" title="Contact" />
             <Contact />
           </section>
         </main>
