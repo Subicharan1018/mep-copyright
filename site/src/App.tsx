@@ -40,7 +40,7 @@ function useRiser(page: React.RefObject<HTMLDivElement | null>, main: React.RefO
   return geo
 }
 
-const menuLinks: [string, string][] = [['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
+const menuLinks: [string, string][] = [['#problem', 'The problem'], ['#idea', 'The idea'], ['#method', 'The method'], ['#result', 'The result'], ['#screens', 'Screens'], ['#award', 'Awards'], ['#inventors', 'Inventors'], ['#contact', 'Contact']]
 
 const keywords = ['quantity takeoff', 'MEP drawings', 'symbol detection', 'CAD vector tracing', 'page triage', 'bill of quantities', 'grounded AI copilot']
 
@@ -100,6 +100,13 @@ const stages: [keyof typeof icons, string, string, string][] = [
   ['export', '#stage-5', 'Export', 'The bill of quantities is saved as a spreadsheet or a 3D building model file.'],
 ]
 
+const screens: [string, string, string][] = [
+  ['img/screens/vis-plumbing.jpg', 'Measuring: plumbing plan P-5 with every traced pipe drawn in blue', 'The software’s drawing viewer showing plumbing plan P-5 with the traced pipe runs overlaid in blue'],
+  ['img/screens/vis-electrical.jpg', 'Counting: an electrical plan with each detected symbol boxed', 'The drawing viewer showing an electrical plan with detected symbols boxed and labelled'],
+  ['img/screens/chat.jpg', 'Asking: the assistant answers from the measured data and shows the tool it used', 'The assistant answering a question about pipe footage with a table of measured totals'],
+  ['img/screens/bim.jpg', 'Exporting: the plumbing set as a 3D building model (IFC) with 16,871 pipe segments', 'The 3D model viewer showing the plumbing set exported as an IFC building model'],
+]
+
 const ideas: [string, string, string][] = [
   ['Reads the drawing’s own lines', 'CAD vector tracing', 'A PDF made in CAD software still holds every line as exact geometry. The software measures those lines directly instead of a scanned picture, so lengths come out at the true scale of the drawing.'],
   ['Sorts the pages before reading them', 'Page triage', 'Legends, notes and tables are set aside first. A table border looks exactly like a pipe to a computer, so this one step removes a whole class of mistakes.'],
@@ -137,6 +144,7 @@ function Header({ flow, setFlow }: { flow: boolean; setFlow: (v: boolean) => voi
         <a href="#idea">Idea</a>
         <a href="#method">Method</a>
         <a href="#result">Result</a>
+        <a href="#screens">Screens</a>
         <a href="#inventors">Inventors</a>
         <a href="#contact">Contact</a>
         <FlowButton flow={flow} setFlow={setFlow} />
@@ -403,6 +411,19 @@ export default function App() {
               </table>
               <p className="note">No surveyed footage exists for these drawings, so pipe results are reported as detection quality, not footage accuracy.</p>
             </details>
+          </section>
+
+          <section className="run-sec" id="screens" aria-labelledby="h-screens">
+            <Head id="h-screens" title="Screens from the software" />
+            <p className="prose screens-lead">Captured from the working software on 5 December 2026, running on the plumbing and electrical drawing sets shown above.</p>
+            <div className="screens">
+              {screens.map(([src, label, alt]) => (
+                <figure key={src} className="screen">
+                  <a href={src} target="_blank" rel="noreferrer"><img src={src} alt={alt} loading="lazy" width={1600} height={1000} /></a>
+                  <figcaption>{label}</figcaption>
+                </figure>
+              ))}
+            </div>
           </section>
 
           <section className="run-sec" id="award" aria-labelledby="h-aw">
