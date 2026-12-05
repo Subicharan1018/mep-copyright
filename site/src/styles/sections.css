@@ -390,3 +390,8 @@ html.menu-open{overflow:hidden}
 .screen img{width:100%;height:auto}
 .screen figcaption{margin-top:12px;font-size:15px;color:var(--ink-2);max-width:52ch}
 @media (max-width:900px){.screens{grid-template-columns:1fr;gap:32px}}
+/* tighter rhythm: less dead space between sections */
+.run-sec{padding-top:clamp(32px,3.5vw,56px);padding-bottom:clamp(20px,2.5vw,36px)}
+.run-sec:has(.head.major){padding-top:clamp(48px,5vw,80px)}
+.head{margin-bottom:clamp(24px,2.8vw,40px)}
+.hero{padding-bottom:8px}

@@ -30,18 +30,6 @@ export function useSiteMotion(page: RefObject<HTMLDivElement | null>) {
     if (!root || reduced()) return
     const q = gsap.utils.selector(root)
 
-    // riser: drawn down to just below the reading line
-    const riser = q('.riser')[0] as HTMLElement | undefined
-    if (riser) {
-      const draw = () => {
-        const r = riser.getBoundingClientRect(), reach = window.innerHeight * 0.82 - r.top
-        const hidden = Math.max(0, r.height - Math.max(0, reach))
-        riser.style.clipPath = `inset(0 -40px ${hidden}px -40px)`
-      }
-      ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: draw, onRefresh: draw })
-      draw()
-    }
-
     // section heads: branch drafted, fittings appear, plate settles
     q('.head').forEach((head) => {
       const h = gsap.utils.selector(head)
