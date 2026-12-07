@@ -66,19 +66,21 @@ export function useSiteMotion(page: RefObject<HTMLDivElement | null>) {
     const chat = q('.chat')[0] as HTMLElement | undefined
     if (chat) {
       const c = gsap.utils.selector(chat)
-      const tl = gsap.timeline({ scrollTrigger: { trigger: chat, start: 'top 70%', once: true } })
-      c('.turn').forEach((turn, i) => {
+      // each question plays when it reaches the reader, so a tall phone layout never shows an empty box
+      const turns = c('.turn')
+      turns.forEach((turn, i) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: turn, start: 'top 80%', once: true } })
         const t = gsap.utils.selector(turn)
         const chip = t('.tool .t')[0] as HTMLElement, big = t('.big')[0] as HTMLElement
         const final = chip.textContent ?? '', to = Number(big.dataset.to), dec = Number(big.dataset.dec ?? 0), pre = big.dataset.pre ?? '', suf = big.dataset.suf ?? ''
         const st = { v: 0 }
         const show = (v: number) => { big.textContent = pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf }
-        tl.from(t('.msg'), { y: 10, autoAlpha: 0, duration: .45, ease: EASE }, i ? '+=.3' : 0)
+        tl.from(t('.msg'), { y: 10, autoAlpha: 0, duration: .45, ease: EASE })
           .from(t('.tool'), { autoAlpha: 0, duration: .25, onStart: () => { chip.textContent = 'running…'; turn.classList.add('busy') } }, '+=.15')
-          .from(t('.ans'), { autoAlpha: 0, y: 8, duration: .4, ease: EASE, onStart: () => { chip.textContent = final; turn.classList.remove('busy') } }, '+=.9')
+          .from(t('.ans'), { autoAlpha: 0, y: 8, duration: .4, ease: EASE, onStart: () => { chip.textContent = final; turn.classList.remove('busy') } }, '+=.7')
           .to(st, { v: to, duration: 1.1, ease: 'power2.out', onUpdate: () => show(st.v), onComplete: () => show(to) }, '<')
+        if (i === turns.length - 1) tl.from(c('.src'), { autoAlpha: 0, duration: .4 })
       })
-      tl.from(c('.src'), { autoAlpha: 0, duration: .4 })
     }
 
     // award: photographs develop from the top (clip reveal), once
